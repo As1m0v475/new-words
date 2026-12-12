@@ -815,14 +815,18 @@ function startApp(ROWS) {
   function speakFail() {
     if (Date.now() - lastWarn < 15000) return;
     lastWarn = Date.now();
-    toast('Дуу гарсангүй [' + dbg.slice(-3).join(' ') + ']. Утасныхаа медиа дууг (volume) нэмж, чимээгүй горимыг шалгаад дахин дарна уу. Claude доторх хуудсанд дуу хаалттай байдаг тул байршуулсан сайт (Netlify) дээр нээж үзээрэй.');
+    toast('Дуу гарсангүй [' + dbg.slice(-3).join(' ') + ']. Утасны дууг (media volume) нэмж, интернэт холболтоо шалгаад дахин дарна уу.');
   }
-  /* Mobile browsers (iOS Safari, Android Chrome) only allow sound that starts
-     directly inside the tap handler. So: speak() runs synchronously on tap, a
-     single reusable <audio> element is "unlocked" on the first tap, and the
-     online fallback reuses that unlocked element. */
-  var dbg = [], SILENT = 'data:audio/wav;base64,UklGRuwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YcgAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
-  var player = null, unlocked = false;
+  /* Pronunciation.
+     - Android phones often have no Japanese voice for speechSynthesis, and
+       in-app browsers (Messenger, Facebook) have no speechSynthesis at all, so
+       on Android (and wherever no Japanese voice exists) we play a recorded
+       online voice first and use speechSynthesis only as a backup.
+     - iPhone and computers have a Japanese voice, so they use speechSynthesis.
+     - Sound must start inside the tap itself on phones, so speak() starts
+       playback synchronously (no setTimeout before play()/speak()). */
+  var dbg = [], player = null;
+  var isAndroid = /Android/i.test(navigator.userAgent || '');
   function getPlayer() {
     if (!player) {
       player = new Audio();
@@ -832,56 +836,70 @@ function startApp(ROWS) {
     }
     return player;
   }
-  function unlockAudio() {
-    if (unlocked) return;
-    unlocked = true;
-    try {
-      var a = getPlayer();
-      a.src = SILENT;
-      var p = a.play();
-      if (p && p.catch) p.catch(function () { unlocked = false; });
-    } catch (e) { unlocked = false; }
+  function stopAudio() { if (player) { player._tok = null; try { player.pause(); } catch (e) {} } }
+  function ttsUrl(w) { return 'https://dict.youdao.com/dictvoice?le=jap&audio=' + encodeURIComponent(w); }
+  /* the online voice knows dictionary words: try the kana, then the kanji form */
+  function altFor(text) {
+    var all = words();
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].kana === text && all[i].jp && all[i].jp !== text) return all[i].jp;
+    }
+    return '';
   }
-  function speakAudio(text) {
+  function speakAudio(text, onFail) {
+    var fail = onFail || speakFail;
     try {
-      var a = getPlayer();
+      var a = getPlayer(), tok = {}, tries = [text], alt = altFor(text), i = 0;
+      if (alt) tries.push(alt);
       try { a.pause(); } catch (e) {}
-      a.onerror = function () { dbg.push('audio:error' + (a.error ? a.error.code : '')); speakFail(); };
-      a.src = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ja&q=' + encodeURIComponent(text);
-      var p = a.play();
-      if (p && p.catch) p.catch(function (e) { dbg.push('audio:' + (e && e.name)); speakFail(); });
-    } catch (e) { dbg.push('audio:' + (e && e.name)); speakFail(); }
+      a._tok = tok;
+      var next = function () {
+        if (a._tok !== tok) return;
+        if (i >= tries.length) { a._tok = null; fail(); return; }
+        a.onerror = function () { if (a._tok !== tok) return; dbg.push('audio:err' + (a.error ? a.error.code : '')); next(); };
+        a.src = ttsUrl(tries[i++]);
+        var p = a.play();
+        if (p && p.catch) p.catch(function (e) {
+          /* load errors arrive through onerror; only a blocked play ends here */
+          if (a._tok !== tok || !e || e.name !== 'NotAllowedError') return;
+          dbg.push('audio:NotAllowed'); a._tok = null; fail();
+        });
+      };
+      next();
+    } catch (e) { dbg.push('audio:' + (e && e.name)); fail(); }
   }
-  function stopAudio() { if (player && player.src !== SILENT) { try { player.pause(); } catch (e) {} } }
-  function speak(text) {
-    if (!text) return;
-    unlockAudio();
-    if (!canSpeak) { speakAudio(text); return; }
+  function speakTTS(text, onFail) {
     try {
-      var synth = window.speechSynthesis, started = false, fell = false;
-      var fall = function () { if (fell || started) return; fell = true; try { synth.cancel(); } catch (e) {} speakAudio(text); };
+      var synth = window.speechSynthesis, started = false, done = false;
+      var fail = function () { if (done || started) return; done = true; try { synth.cancel(); } catch (e) {} onFail(); };
       pickVoice();
       var u = new SpeechSynthesisUtterance(text);
       u.lang = 'ja-JP';
       u.rate = 0.85;
       u.volume = 1;
       if (jaVoice) u.voice = jaVoice;
-      u.onstart = function () { started = true; stopAudio(); };
-      u.onerror = function (e) { if (e.error !== 'canceled' && e.error !== 'interrupted') { dbg.push('tts:' + e.error); fall(); } };
+      u.onstart = function () { started = true; };
+      u.onerror = function (e) { if (e.error !== 'canceled' && e.error !== 'interrupted') { dbg.push('tts:' + e.error); fail(); } };
       /* cancel only when something is playing: cancel()+speak() in a row drops
-         the new utterance on Android Chrome. No setTimeout: iOS needs speak()
-         inside the tap itself. */
+         the new utterance on Android Chrome */
       if (synth.speaking || synth.pending) synth.cancel();
       if (synth.paused) synth.resume();
-      stopAudio();
       synth.speak(u);
-      /* Android without a Japanese voice (or with no voices) stays silent:
-         use the online voice right away while we still have the tap. */
-      var vs = synth.getVoices();
-      if (vs.length && !jaVoice) { dbg.push('tts:noJaVoice'); fall(); return; }
-      /* the first utterance can take a few seconds to start on phones */
-      setTimeout(function () { if (!started && !synth.speaking) { dbg.push('tts:silent,voices=' + synth.getVoices().length + ',ja=' + (jaVoice ? 1 : 0)); fall(); } }, 2500);
-    } catch (e) { speakAudio(text); }
+      setTimeout(function () { if (!started && !synth.speaking) { dbg.push('tts:silent,ja=' + (jaVoice ? 1 : 0)); fail(); } }, 2500);
+    } catch (e) { dbg.push('tts:' + (e && e.name)); onFail(); }
+  }
+  function speak(text) {
+    if (!text) return;
+    stopAudio();
+    if (canSpeak) {
+      try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); } catch (e) {}
+      pickVoice();
+    }
+    if (canSpeak && jaVoice && !isAndroid) {
+      speakTTS(text, function () { speakAudio(text); });
+    } else {
+      speakAudio(text, canSpeak ? function () { speakTTS(text, speakFail); } : null);
+    }
   }
   function speakBtn(text) {
     var b = el('button', { type: 'button', class: 'tog', text: 'Сонсох' });
