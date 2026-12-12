@@ -1,0 +1,15 @@
+# Төлбөртэй үгс: энэ файлыг GitHub-д БҮҮ оруул
+supabase/2-words.sql
+*.zip
+
+# Нууц түлхүүр, орчны файл
+.env
+.env.*
+
+# Систем, засварлагчийн файлууд
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
