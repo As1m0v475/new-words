@@ -404,7 +404,7 @@ body{margin:0}
       </div>
     </section>
     <section class="wx panel" aria-labelledby="wxTitle">
-      <div class="wx-head"><h2 id="wxTitle">Цаг агаар</h2><span class="wx-place" id="wxPlace">Улаанбаатар</span></div>
+      <div class="wx-head"><h2 id="wxTitle">Цаг агаар</h2><span class="wx-place" id="wxPlace">…</span></div>
       <div class="wx-now">
         <span class="wx-glyph" id="wxGlyph" lang="ja" aria-hidden="true">天</span>
         <div class="wx-main"><b id="wxTemp">–°</b><span id="wxDesc" class="m-sub">Ачааллаж байна…</span></div>
@@ -615,10 +615,11 @@ body{margin:0}
   <p class="foot">Кана болон гар бичмэл таних зураасны өгөгдөл: KanjiVG (CC BY-SA 3.0). Ханзны зураас: Hanzi Writer, Make Me a Hanzi. Англи утга: <a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project">JMdict</a> (EDRDG, CC BY-SA 4.0).</p>
 </main>
 <script>
-/* ---------- home: weather (Open-Meteo, no key) ---------- */
+/* ---------- home: weather (Open-Meteo + BigDataCloud, no key) ---------- */
 (function () {
   'use strict';
-  var KEY = 'kotoba-loc', UB = { lat: 47.92, lon: 106.92, name: 'Улаанбаатар' };
+  var KEY = 'kotoba-loc', UB = { lat: 47.92, lon: 106.92, name: 'Улаанбаатар', src: 'default' };
+  var GEO = 'https://api.bigdatacloud.net/data/reverse-geocode-client';
   var W = [[0, '晴', 'Цэлмэг'], [1, '晴', 'Ихэвчлэн цэлмэг'], [2, '曇', 'Багавтар үүлтэй'], [3, '曇', 'Үүлэрхэг'], [45, '霧', 'Манантай'], [48, '霧', 'Хярууны манан'],
     [51, '雨', 'Шиврээ бороо'], [53, '雨', 'Шиврээ бороо'], [55, '雨', 'Шиврээ бороо'], [56, '雨', 'Хүйтэн шиврээ'], [57, '雨', 'Хүйтэн шиврээ'],
     [61, '雨', 'Бага зэргийн бороо'], [63, '雨', 'Бороо'], [65, '雨', 'Аадар бороо'], [66, '雨', 'Хүйтэн бороо'], [67, '雨', 'Хүйтэн бороо'],
@@ -627,16 +628,59 @@ body{margin:0}
   function code(c) { for (var i = 0; i < W.length; i++) if (W[i][0] === c) return W[i]; return [c, '天', '']; }
   function $(id) { return document.getElementById(id); }
   if (!$('wxTemp')) return;
-  function loc() { try { var o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o.lat === 'number') return o; } catch (e) {} return UB; }
+  var cur = null, timer = null;
+  function lang() { var l = document.documentElement.lang; return l === 'ja' || l === 'en' ? l : 'mn'; }
+  function saved() { try { var o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o.lat === 'number' && typeof o.lon === 'number') return o; } catch (e) {} return null; }
+  function keep(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  function json(url) { return fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
+  function placeName(g) {
+    var n = g.city || g.locality || g.principalSubdivision || '';
+    if (g.countryCode && g.countryCode !== 'MN' && g.countryName && n.indexOf(g.countryName) < 0) n = n ? n + ', ' + g.countryName : g.countryName;
+    return n;
+  }
+  /* coordinates -> place name in the page language; without coordinates the service locates the visitor by IP */
+  function geocode(lat, lon) {
+    var q = '?localityLanguage=' + lang();
+    if (typeof lat === 'number') q += '&latitude=' + lat.toFixed(4) + '&longitude=' + lon.toFixed(4);
+    return json(GEO + q).then(function (g) {
+      if (typeof g.latitude !== 'number') throw 0;
+      return { lat: typeof lat === 'number' ? lat : g.latitude, lon: typeof lon === 'number' ? lon : g.longitude, name: placeName(g) };
+    });
+  }
+  function gps(ok, bad) {
+    if (!navigator.geolocation) { bad(); return; }
+    navigator.geolocation.getCurrentPosition(function (p) { ok(p.coords.latitude, p.coords.longitude); }, bad, { timeout: 10000, maximumAge: 600000 });
+  }
+  function fromGps(lat, lon) {
+    var o = { lat: lat, lon: lon, name: '', src: 'gps' };
+    geocode(lat, lon).then(function (g) { o.name = g.name; }, function () {}).then(function () { keep(o); show(o); });
+  }
+  function fromIp() {
+    geocode().then(function (g) { show({ lat: g.lat, lon: g.lon, name: g.name, src: 'ip' }); }, function () { show(saved() || UB); });
+  }
+  /* pick location: saved GPS (user pressed the button) > GPS if already allowed > IP > Ulaanbaatar */
+  function locate() {
+    var s = saved();
+    if (s && s.src === 'gps') {
+      show(s);
+      if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({ name: 'geolocation' }).then(function (p) { if (p.state === 'granted') gps(fromGps, function () {}); }, function () {});
+      return;
+    }
+    if (navigator.permissions && navigator.permissions.query) {
+      navigator.permissions.query({ name: 'geolocation' }).then(function (p) {
+        if (p.state === 'granted') gps(fromGps, fromIp); else fromIp();
+      }, fromIp);
+    } else fromIp();
+  }
   function day(iso) { var p = iso.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); return ['Ня', 'Да', 'Мя', 'Лх', 'Пү', 'Ба', 'Бя'][d.getDay()]; }
   function fail() { $('wxDesc').textContent = 'Цаг агаарыг ачаалж чадсангүй.'; }
-  function load() {
-    var l = loc();
-    $('wxPlace').textContent = l.name;
-    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + l.lat.toFixed(2) + '&longitude=' + l.lon.toFixed(2) +
+  function show(l) {
+    cur = l;
+    $('wxPlace').textContent = l.name || (l.lat.toFixed(2) + ', ' + l.lon.toFixed(2));
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + l.lat.toFixed(3) + '&longitude=' + l.lon.toFixed(3) +
       '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m' +
       '&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=4&wind_speed_unit=ms';
-    fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    json(url).then(function (d) {
       var c = d.current, w = code(c.weather_code);
       $('wxGlyph').textContent = w[1];
       $('wxTemp').textContent = Math.round(c.temperature_2m) + '°';
@@ -651,16 +695,21 @@ body{margin:0}
         e.append(a, g, b); box.append(e);
       });
     }).catch(fail);
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (cur) show(cur); }, 30 * 60 * 1000);
   }
   $('wxLoc').addEventListener('click', function () {
-    if (!navigator.geolocation) { fail(); return; }
     $('wxDesc').textContent = 'Байршил тогтоож байна…';
-    navigator.geolocation.getCurrentPosition(function (p) {
-      try { localStorage.setItem(KEY, JSON.stringify({ lat: p.coords.latitude, lon: p.coords.longitude, name: 'Таны байршил' })); } catch (e) {}
-      load();
-    }, function () { $('wxDesc').textContent = 'Байршил авах зөвшөөрөл олдсонгүй.'; setTimeout(load, 1500); }, { timeout: 10000, maximumAge: 3600000 });
+    gps(fromGps, function () { $('wxDesc').textContent = 'Байршил авах зөвшөөрөл олдсонгүй.'; setTimeout(function () { show(cur || UB); }, 1500); });
   });
-  load();
+  /* re-fetch the place name when the site language changes */
+  var lastLang = lang();
+  new MutationObserver(function () {
+    var l = lang(); if (l === lastLang || !cur || cur.src === 'default') return; lastLang = l;
+    geocode(cur.lat, cur.lon).then(function (g) { cur.name = g.name; if (cur.src === 'gps') keep(cur); $('wxPlace').textContent = g.name; }, function () {});
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && cur) show(cur); });
+  locate();
 })();
 </script>
 
