@@ -14,8 +14,10 @@ site/            Нийтлэгдэх сайт (GitHub Pages зөвхөн энэ
 tolbortei/
   index.html     Төлбөртэй хувилбар (үгс Supabase-ээс). Нийтлэгдэхгүй.
 supabase/
-  1-setup.sql    Хүснэгт, эрхийн тохиргоо
+  1-setup.sql    Хүснэгт, эрхийн тохиргоо (төлбөртэй хувилбар)
+  3-sync.sql     Аккаунтын синк (явц, нэмсэн үгс)
 docs/
+  account-zaavar.md    Аккаунт (нэвтрэх, синк) асаах заавар
   supabase-zaavar.md   Supabase, төлбөр тохируулах заавар
   seo-zaavar.md        Домэйн, Google-д гаргах заавар
   github-zaavar.md     GitHub Pages, домэйн тохируулах
@@ -26,5 +28,8 @@ docs/
 
 ## Тохиргоо
 
+**Аккаунт (үнэгүй, төлбөргүй):** `docs/account-zaavar.md`-г үзнэ үү. `site/index.html` дотор `SUPABASE_URL` гэж хайгаад 2 мөрийг бөглөж, `supabase/3-sync.sql`-ийг ажиллуулна. Бөглөөгүй үед сайт аккаунтгүйгээр ажиллана.
+
+**Төлбөртэй хувилбар:** 
 Төлбөртэй болгох үед `tolbortei/index.html`-ийг `site/index.html` болгож солино. Түүн дотор `SUPABASE_URL` гэж хайгаад 4 мөрийг бөглөнө: Project URL, Publishable key, үнэ, данс.
 Publishable (anon) түлхүүр нийтэд харагдах нь зүгээр. `service_role` / `secret` түлхүүрийг хэзээ ч энд бүү хий.
