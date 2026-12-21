@@ -294,6 +294,54 @@ body{margin:0}
 .hwcands .hint{align-self:center}
 .hwbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .hwbtns .btn{min-height:40px;padding:6px 14px;font-size:.88rem}
+
+/* ---------- word game ---------- */
+.mtile.c9{grid-column:span 2;min-height:64px;background:linear-gradient(135deg,#B5462E,#E08A2E)}
+.gpromo{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;border-radius:14px;background:linear-gradient(135deg,#B5462E,#E08A2E);color:#fff;font:inherit;text-align:left;cursor:pointer}
+.gpromo .gp-ic{font-size:2rem;line-height:1}
+.gpromo .gp-b{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.gpromo b{font-size:1.05rem}
+.gpromo small{opacity:.9}
+.gpromo .gp-go{font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.22)}
+.ghead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.glvl{display:flex;align-items:baseline;gap:6px;white-space:nowrap;min-width:0}
+.glvl small{color:var(--muted);font-size:.8rem}
+.glvl b{font-size:1.15rem;font-variant-numeric:tabular-nums}
+.gmode{padding:2px 9px;border-radius:999px;background:var(--track);color:var(--muted);font-size:.75rem;font-weight:600}
+.ghearts{font-size:1.2rem;letter-spacing:2px;white-space:nowrap}
+.ghearts .off{opacity:.2;filter:grayscale(1)}
+.gdots{display:flex;gap:6px;justify-content:center}
+.gdots i{width:10px;height:10px;border-radius:50%;background:var(--track)}
+.gdots i.on{background:var(--accent)}
+.gdots i.ok{background:var(--good)}
+.gclue{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:4px 0;overflow-wrap:anywhere}
+.gpic{font-size:3.4rem;line-height:1.1}
+.gmean{font-size:1.25rem;font-weight:600;line-height:1.3}
+.gcat{font-size:.8rem;color:var(--muted)}
+.gboxes{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.gbox{width:44px;height:50px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font:700 1.6rem/1 var(--jp);display:grid;place-items:center;padding:0;cursor:pointer}
+.gbox.given{background:var(--track);border-color:var(--track);cursor:default}
+.gbox.cur{border-color:var(--accent)}
+.gbox.ok{border-color:var(--good);background:var(--good-bg);color:var(--good)}
+.gbox.bad{border-color:var(--bad);background:var(--bad-bg)}
+.gboxes.shake{animation:gshake .4s}
+@keyframes gshake{0%,100%{transform:none}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@media (prefers-reduced-motion:reduce){.gboxes.shake{animation:none}}
+.gtiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.gtile{min-width:48px;height:52px;padding:0 6px;border:1px solid var(--line);border-bottom-width:3px;border-radius:10px;background:var(--surface);color:var(--fg);font:700 1.5rem/1 var(--jp);cursor:pointer}
+.gtile:disabled{visibility:hidden}
+.gans{text-align:center;display:flex;flex-direction:column;gap:2px;align-items:center}
+.gans .jp{font-size:2rem}
+.gbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gstars{font-size:2.6rem;letter-spacing:6px}
+.gstars .off{opacity:.2;filter:grayscale(1)}
+.gmap{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.gcell{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:54px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font:600 .95rem var(--sans);cursor:pointer;padding:4px 0}
+.gcell small{font-size:.62rem;letter-spacing:1px;color:#E0A100;min-height:1em}
+.gcell:disabled{opacity:.4;cursor:default}
+.gcell.cur{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.gpager{display:flex;align-items:center;justify-content:space-between;gap:8px}
+@media (max-width:380px){.gbox{width:38px;height:44px;font-size:1.35rem}.gtile{min-width:42px;height:48px;font-size:1.3rem}}
 </style>
 
 <main class="app">
@@ -338,6 +386,7 @@ body{margin:0}
         <div class="m-stat"><b id="mAvg">–</b><span>Шалгалтын дундаж</span></div>
       </div>
       <nav class="m-grid" aria-label="Хэсэг">
+        <button type="button" class="mtile c9" data-go="game"><span class="mt-l">Үг таах тоглоом</span><span class="mt-g" lang="ja" aria-hidden="true">遊</span></button>
         <button type="button" class="mtile c1" data-go="learn"><span class="mt-l">Цээжлэх</span><span class="mt-g" lang="ja" aria-hidden="true">覚</span></button>
         <button type="button" class="mtile c2" data-go="quiz"><span class="mt-l">Шалгалт</span><span class="mt-g" lang="ja" aria-hidden="true">試</span></button>
         <button type="button" class="mtile c3" data-go="kana"><span class="mt-l">Үсэг</span><span class="mt-g" lang="ja" aria-hidden="true">あ</span></button>
@@ -391,6 +440,7 @@ body{margin:0}
         <div class="bar" role="progressbar" aria-label="Мэдсэн үгийн хувь" id="pWrap"><i id="pBar"></i></div>
       </div>
     </section>
+    <button type="button" id="gPromo" class="gpromo"><span class="gp-ic" aria-hidden="true">🎯</span><span class="gp-b"><b>Үг таах тоглоом</b><small id="gPromoLvl"></small></span><span class="gp-go">Тоглох</span></button>
     <section id="hwPanel" class="panel hw" aria-labelledby="hwTitle">
       <h2 id="hwTitle">Ханз бичиж хайх</h2>
       <p class="hint">Ханзаа доорх нүдэнд бич. Таарсан ханзыг дарвал дээрх мөрөнд нэмэгдэнэ, дараа нь «Хайх» дар.</p>
@@ -415,6 +465,7 @@ body{margin:0}
     <button class="tab" role="tab" id="tab-kana" data-view="kana" aria-selected="false" type="button">Кана</button>
     <button class="tab" role="tab" id="tab-grammar" data-view="grammar" aria-selected="false" type="button">Дүрэм</button>
     <button class="tab" role="tab" id="tab-list" data-view="list" aria-selected="false" type="button">Үгсийн сан</button>
+    <button class="tab" role="tab" id="tab-game" data-view="game" aria-selected="false" type="button" hidden>Тоглоом</button>
   </nav>
 
   <section id="view-learn" role="tabpanel" aria-labelledby="tab-learn" hidden>
@@ -577,6 +628,49 @@ body{margin:0}
     </details>
     <button type="button" id="resetBtn" class="btn ghost">Явцыг арилгах</button>
   </section>
+
+  <section id="view-game" role="tabpanel" aria-labelledby="tab-game" hidden>
+    <div id="gPlay" class="panel">
+      <div class="ghead">
+        <div class="glvl"><span>Түвшин</span> <b id="gLvlNo"></b><small id="gLvlOf"></small></div>
+        <span id="gMode" class="gmode"></span>
+        <div id="gHearts" class="ghearts" aria-label="Боломж"></div>
+      </div>
+      <div id="gDots" class="gdots" aria-hidden="true"></div>
+      <div class="gclue">
+        <span id="gPic" class="gpic" aria-hidden="true"></span>
+        <span id="gMean" class="gmean"></span>
+        <span id="gCat" class="gcat"></span>
+      </div>
+      <div id="gBoxes" class="gboxes" lang="ja" aria-live="polite"></div>
+      <div id="gAns" class="gans" hidden></div>
+      <div id="gTiles" class="gtiles" lang="ja"></div>
+      <div class="gbtns">
+        <button type="button" id="gHint" class="btn">💡 Тусламж (−❤)</button>
+        <button type="button" id="gMapBtn" class="btn">Түвшнүүд</button>
+      </div>
+      <p id="gTip" class="hint"></p>
+    </div>
+    <div id="gDone" class="empty" hidden>
+      <h2 id="gDoneTitle"></h2>
+      <div id="gStars" class="gstars" aria-hidden="true"></div>
+      <p id="gDoneText"></p>
+      <div class="gbtns" style="width:100%">
+        <button type="button" id="gRetry" class="btn">Дахин тоглох</button>
+        <button type="button" id="gNext" class="btn primary">Дараагийн түвшин</button>
+      </div>
+    </div>
+    <div id="gMap" class="panel" hidden>
+      <div class="gpager">
+        <button type="button" id="gPrev" class="btn" aria-label="Өмнөх">‹</button>
+        <b id="gRange"></b>
+        <button type="button" id="gFwd" class="btn" aria-label="Дараах">›</button>
+      </div>
+      <div id="gCells" class="gmap"></div>
+      <p id="gMapSum" class="hint"></p>
+      <button type="button" id="gBack" class="btn primary">Тоглох</button>
+    </div>
+  </section>
   <p class="foot">Кана болон гар бичмэл таних зураасны өгөгдөл: KanjiVG (CC BY-SA 3.0). Ханзны зураас: Hanzi Writer, Make Me a Hanzi. Англи утга: <a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project">JMdict</a> (EDRDG, CC BY-SA 4.0).</p>
 </main>
 
@@ -613,7 +707,7 @@ function startApp(ROWS) {
   function lvlOk(w, lvl) { return lvl === 'all' || w.level === lvl; }
 
   var KEY = 'japanese-vocab-v1';
-  var store = { known: {}, wrong: {}, custom: [], prefs: {}, results: [] };
+  var store = { known: {}, wrong: {}, custom: [], prefs: {}, results: [], game: {} };
   try {
     var raw = localStorage.getItem(KEY);
     if (raw) {
@@ -624,6 +718,7 @@ function startApp(ROWS) {
         store.custom = Array.isArray(o.custom) ? o.custom : [];
         store.prefs = o.prefs && typeof o.prefs === 'object' ? o.prefs : {};
         store.results = Array.isArray(o.results) ? o.results : [];
+        store.game = o.game && typeof o.game === 'object' ? o.game : {};
       }
     }
   } catch (e) {}
@@ -845,7 +940,8 @@ function startApp(ROWS) {
     $('#view-home').hidden = !home;
     $('.tabs').hidden = home;
     if (home) renderHome();
-    ['learn', 'quiz', 'kana', 'grammar', 'list'].forEach(function (v) {
+    if (name === 'game') openGame();
+    ['learn', 'quiz', 'kana', 'grammar', 'list', 'game'].forEach(function (v) {
       $('#view-' + v).hidden = v !== name;
       $('#tab-' + v).setAttribute('aria-selected', v === name ? 'true' : 'false');
     });
@@ -856,7 +952,7 @@ function startApp(ROWS) {
   $('.brand h1').addEventListener('click', function () { showView('home'); window.scrollTo(0, 0); });
 
   /* ---------- home ---------- */
-  function renderHome() { renderToday(); }
+  function renderHome() { renderToday(); renderPromo(); }
 
   /* ---------- learn ---------- */
   var learn = { queue: [], idx: 0, flipped: false };
@@ -2148,6 +2244,7 @@ GRAMMAR = GRAMMAR.concat([
     'Мэндчилгээ': '挨拶', 'Хүмүүс': '人', 'Хоол хүнс': '食べ物', 'Газар, эд зүйл': '場所・物', 'Цаг хугацаа': '時間',
     'Үйл үг': '動詞', 'Тэмдэг нэр': '形容詞', 'Нэр үг': '名詞'
   };
+  Object.assign(JA, { 'Үг таах тоглоом': '単語当てゲーム', 'Тоглоом': 'ゲーム', 'Тоглох': 'あそぶ', 'Түвшин': 'レベル', 'Түвшнүүд': 'レベル一覧', 'Дахин тоглох': 'もう一度', 'Дараагийн түвшин': '次のレベル', '💡 Тусламж (−❤)': '💡 1文字 (−1 ❤)', 'Үсэг нөх': '文字うめ', 'Утгаар таа': '意味から', 'Түвшин давлаа!': 'クリア！', 'Боломж дууслаа': 'ライフがなくなりました', 'Бүх түвшнийг давлаа!': '全レベルクリア！', 'Дутуу нүдийг доорх үсгээр бөглө.': '下の文字で空いているマスを埋めよう。', 'Утга, зургийг хараад үгийг бүтнээр нь бич.': '意味と絵を見て単語を書こう。', 'Зөв!': '正解！' });
   var JAP = [
     [/^Асуулт (\d+) \/ (\d+)$/, '問題 $1 / $2'],
     [/^Зөв: (\d+)$/, '正解: $1'],
@@ -2160,6 +2257,7 @@ GRAMMAR = GRAMMAR.concat([
     [/^Утга: (.+)$/, '意味: $1']
   ];
   var EN = { "Цэс": "Menu", "Бүртгэл": "Account", "Харанхуй горим": "Dark mode", "Үсэг": "Kana", "Хэлний түвшин": "Language level", "Шалгалтын дүн": "Quiz results", "Мэдсэн үг": "Known words", "Шалгалтын дундаж": "Quiz average", "Тохиргоо": "Settings", "‹ Буцах": "‹ Back", "Зочин": "Guest", "Түвшин бүрийн үгсийн хэдэн хувийг мэдсэн гэж тэмдэглэснийг харуулна. 80%-д хүрвэл дараагийн түвшин рүү шилжинэ.": "Shows what share of each level's words you have marked as known. Reach 80% to move up to the next level.", "Одоохондоо шалгалт өгөөгүй байна.": "You haven't taken a quiz yet.", "Шалгалт өгөх": "Take a quiz", "Бүх түвшин ✓": "All levels ✓", "N5 – N1 бүгд": "All of N5 – N1", "Бүх түвшин": "All levels", "Нийтлэг үг": "Common expressions", "Гадаад үг": "Loanwords", "Эрүүл мэнд": "Health", "Ажил": "Work", "Аялал": "Travel", "Цааш үзэх": "Show more", "N5 – N1 түвшний 3000 гаруй үг нэг дор. Түвшин нь ойролцоо тогтоосон.": "Over 3000 words from N5 to N1 in one place. Levels are approximate.", "«Харуулах» нь дарааллыг дахин үзүүлнэ. «Өөрөө бич» дээр хуруугаараа эсвэл хулганаар зураасыг дарааллаар нь зур.": "\"Show\" replays the stroke order. In \"Write it\" draw the strokes in order with your finger or mouse.", "Ёон (бага ゃゅょ)": "Yōon (small ゃゅょ)", "Ангилал": "Category", "Асуултын тоо": "Questions", "Бүлэг": "Group", "Бүх үг": "All words", "Бүх үгийг дахин үзэх": "Review all words again", "Бүх үгээ мэдсэн гэж тэмдэглэлээ. Шалгалт өгч, үнэхээр санаж байгаагаа шалга.": "You marked every word as known. Take a quiz to check you really remember them.", "Дакутэн, хандакутэн": "Dakuten & handakuten", "Дараах": "Next", "Дахин үзнэ": "Again", "Дээрх бүлгээр шалгуулах": "Quiz on this group", "Дүрэм": "Grammar", "Кана": "Kana", "Картыг дарж утгыг нь хар. «Дахин үзнэ» гэсэн үг дараа нь дахин гарна. Картын хоёр талын сумаар өмнөх, дараагийн үг рүү шилжинэ.": "Tap the card to see the meaning. Words marked \"Again\" come back later. Use the arrows on either side to move between words.", "Катакана (カタカナ)": "Katakana (カタカナ)", "Монгол утга": "Meaning", "Монгол → Япон": "English → Japanese", "Мэдсэн": "Known", "Мэдсэн гэж тэмдэглэсэн": "Marked as known", "Мэдэхгүй үгс": "Unknown words", "Нэмэх": "Add", "Өнөөдрийн үг": "Word of the day", "Өөр үг": "Another word", "Нүүр": "Home", "Романж → үсэг": "Romaji → kana", "Сонсох": "Listen", "Түвшин": "Level", "Төрөл": "Type", "Уншилт (кана), заавал биш": "Reading (kana), optional", "Уншилт → ханз": "Reading → kanji", "Хаах": "Close", "Хайх": "Search", "Хамрах үг": "Words", "Ханз бичих дараалал": "Kanji stroke order", "Ханз → уншилт": "Kanji → reading", "Ханзны давхар шалгалт": "Mixed kanji quiz", "Харуулах": "Show", "Хирагана (ひらがな)": "Hiragana (ひらがな)", "Холимог": "Mixed", "Цээжлэх": "Study", "Шалгалт": "Quiz", "Шалгалт эхлүүлэх": "Start quiz", "Шалгалтын тохиргоо": "Quiz settings", "Шалгалтын төрөл": "Quiz type", "Энэ жагсаалтад үг үлдсэнгүй": "No words left in this list", "Явцыг арилгах": "Reset progress", "Япон бичлэг": "Japanese", "Япон үгийн дэвтэр": "Japanese Word Notebook", "Япон → Монгол": "Japanese → English", "Үгс": "Words", "Ханз бичиж хайх": "Search kanji by handwriting", "Ханз бичих талбай": "Handwriting area", "Ханзаа доорх нүдэнд бич. Таарсан ханзыг дарвал дээрх мөрөнд нэмэгдэнэ, дараа нь «Хайх» дар.": "Write a kanji in the box below, tap a match to add it, then press Search.", "Бичсэн ханз энд гарна": "Kanji you write appear here", "Буцаах": "Undo", "Арилгах": "Clear", "⌫ Ханз устгах": "⌫ Delete kanji", "Ханзны өгөгдөл ачаалагдсангүй.": "Kanji data failed to load.", "Үгсийн сан": "Word list", "Бүгд": "All", "Өмнөх үг": "Previous word", "Дараагийн үг": "Next word", "Үндсэн 46": "Basic 46", "Үсгийг дарвал дуу гарч, бичих дараалал болон холбоотой үгс нээгдэнэ. ぢ, づ нь じ, ず-тэй адил дуудагдана.": "Tap a character to hear it and see its stroke order and related words. ぢ and づ sound the same as じ and ず.", "Холбоотой үгс": "Related words", "Дуудлага": "Audio", "Гараар": "Manual", "Автомат": "Auto", "Үсгийн шалгалт": "Kana quiz", "Үсэг → романж": "Kana → romaji", "Өөрийн үг нэмэх": "Add your own word", "Картын чиглэл": "Card direction", "Дарж япон хэлээр нь хар": "Tap to see the Japanese", "Дүрэм, утга, жишээ": "Grammar, meaning, example", "Мэдсэн үгийн хувь": "Share of known words", "Хэсэг": "Section", "Япон, монгол эсвэл англи үг": "Japanese, Mongolian or English", "Хэл": "Language", "Jisho дээр харах": "View on Jisho", "Алдаагүй. Маш сайн!": "No mistakes. Excellent!", "Алдсан үгс": "Missed words", "Алдсан үгсээ цээжлэх": "Study missed words", "Алдсан үсгүүд": "Missed characters", "Аль үсэг вэ?": "Which character?", "Ачаалж байна…": "Loading…", "Буруу": "Wrong", "Буруу, дахин оролд": "Wrong, try again", "Бүх ангилал": "All categories", "Дарж утгыг нь хар": "Tap to see the meaning", "Дахиад нэг удаа давтаад шалгая.": "Review once more and try again.", "Дүн харах": "See results", "Зураасны өгөгдөл ачаалагдсангүй.": "Stroke data failed to load.", "Зураасыг дарааллаар нь зур": "Draw the strokes in order", "Зөв!": "Correct!", "Зөв, дууслаа!": "Correct, done!", "Маш сайн байна!": "Great job!", "Миний үгс": "My words", "Мэдсэн тэмдэглэгээг бүгдийг арилгана. Баталгаажуулах бол дахин дар": "This clears every \"known\" mark. Tap again to confirm", "Мэдсэн ✓": "Known ✓", "Мэдсэн?": "Known?", "Романжийг сонго": "Choose the romaji", "Сайн байна. Алдсан үгсээ давтъя.": "Good. Let's review the missed words.", "Сонгосон нөхцөлд тохирох үг алга. «Бүх үг»-ийг сонгоно уу, эсвэл Цээжлэх хэсэгт үгээ тэмдэглэнэ үү.": "No words match these settings. Choose \"All words\", or mark words in Study.", "Тохирох дүрэм олдсонгүй.": "No matching grammar.", "Тохирох үг олдсонгүй.": "No matching words.", "Устгах": "Delete", "Утгыг нь сонго": "Choose the meaning", "Ханз бичих": "Stroke order", "Ханзны уншилтыг сонго": "Choose the kanji reading", "Хүснэгт рүү буцах": "Back to the chart", "Шинэ шалгалт": "New quiz", "Энэ уншилтад аль ханз таарах вэ?": "Which kanji matches this reading?", "Япон бичлэг болон монгол утгыг бөглөнө үү.": "Fill in the Japanese and the Mongolian meaning.", "Япон хэлээр аль нь вэ?": "Which is it in Japanese?", "катакана": "katakana", "хирагана": "hiragana", "Үсгийн шалгалтын дүн": "Kana quiz results", "Өөрөө бич": "Write it", "Мэндчилгээ": "Greetings", "Хүмүүс": "People", "Хоол хүнс": "Food", "Газар, эд зүйл": "Places & things", "Цаг хугацаа": "Time", "Үйл үг": "Verbs", "Тэмдэг нэр": "Adjectives", "Нэр үг": "Nouns", "Улаанбаатар": "Ulaanbaatar", "Таны байршил": "Your location", "Өнөөдөр": "Today", "Цаг агаарыг ачаалж чадсангүй.": "Couldn't load the weather.", "Байршил тогтоож байна…": "Finding your location…", "Байршил авах зөвшөөрөл олдсонгүй.": "Location permission was denied.", "Цэлмэг": "Clear", "Ихэвчлэн цэлмэг": "Mostly clear", "Багавтар үүлтэй": "Partly cloudy", "Үүлэрхэг": "Overcast", "Манантай": "Fog", "Хярууны манан": "Freezing fog", "Шиврээ бороо": "Drizzle", "Хүйтэн шиврээ": "Freezing drizzle", "Бага зэргийн бороо": "Light rain", "Бороо": "Rain", "Аадар бороо": "Heavy rain", "Хүйтэн бороо": "Freezing rain", "Бага зэргийн цас": "Light snow", "Цас": "Snow", "Их цас": "Heavy snow", "Цасан ширхэг": "Snow grains", "Бороо (түр)": "Showers", "Хүчтэй аадар": "Violent showers", "Цас (түр)": "Snow showers", "Их цас (түр)": "Heavy snow showers", "Аянга цахилгаан": "Thunderstorm", "Аянга, мөндөр": "Thunderstorm with hail", "Да": "Mon", "Мя": "Tue", "Лх": "Wed", "Пү": "Thu", "Ба": "Fri", "Бя": "Sat", "Ня": "Sun", "Өмнөх сар": "Previous month", "Дараагийн сар": "Next month" };
+  Object.assign(EN, { 'Үг таах тоглоом': 'Word guessing game', 'Тоглоом': 'Game', 'Тоглох': 'Play', 'Түвшин': 'Level', 'Түвшнүүд': 'Levels', 'Дахин тоглох': 'Play again', 'Дараагийн түвшин': 'Next level', '💡 Тусламж (−❤)': '💡 One letter (−1 ❤)', 'Үсэг нөх': 'Fill in', 'Утгаар таа': 'By meaning', 'Түвшин давлаа!': 'Level cleared!', 'Боломж дууслаа': 'Out of lives', 'Бүх түвшнийг давлаа!': 'All levels cleared!', 'Дутуу нүдийг доорх үсгээр бөглө.': 'Fill the empty boxes with the letters below.', 'Утга, зургийг хараад үгийг бүтнээр нь бич.': 'Look at the meaning and picture, then spell the whole word.', 'Зөв!': 'Correct!' });
   var ENP = [
     [/^Асуулт (\d+) \/ (\d+)$/, 'Question $1 / $2'],
     [/^Зөв: (\d+)$/, 'Correct: $1'],
@@ -2268,6 +2366,233 @@ GRAMMAR = GRAMMAR.concat([
     }
   });
 
+  /* ---------- word game: levels 1-200 fill in the missing kana, 201+ spell the word from its meaning and picture ---------- */
+  var G_FILL = 200, G_LIVES = 3, G_PAGE = 50;
+  var G_HIRA = 'あいうえおかがきぎくぐけげこごさざしじすずせぜそぞただちぢつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもやゆよらりるれろわをんゃゅょっ';
+  var G_KATA = Array.from(G_HIRA).map(function (c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); }).join('') + 'ー';
+  var gLevels = null, gs = null, gMapPage = 0, gTimer = null;
+  function gHash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function gRand(seed) { return function () { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; }; }
+  function gBuild() {
+    if (gLevels) return gLevels;
+    var rank = { N5: 0, N4: 1, N3: 2, N2: 3, N1: 4 };
+    var list = BASE.filter(function (w) { return /^[ぁ-ゖァ-ヺー]+$/.test(w.kana); }).map(function (w) {
+      return { w: w, k: (rank[w.level] != null ? rank[w.level] : 5) * 100 + Math.min(Array.from(w.kana).length, 8), h: gHash(w.id) };
+    }).sort(function (a, b) { return a.k - b.k || a.h - b.h; }).map(function (p) { return p.w; });
+    gLevels = [];
+    for (var i = 0; i < list.length;) {
+      var n = gLevels.length < 100 ? 2 : 3;
+      if (list.length - (i + n) === 1) n++;
+      gLevels.push(list.slice(i, i + n)); i += n;
+    }
+    return gLevels;
+  }
+  function gGame() {
+    var g = store.game || (store.game = {});
+    if (!(g.max >= 1)) g.max = 1;
+    if (!g.stars || typeof g.stars !== 'object') g.stars = {};
+    if (!(g.cur >= 1) || g.cur > g.max) g.cur = g.max;
+    var total = gBuild().length;
+    if (g.max > total) g.max = total;
+    if (g.cur > total) g.cur = total;
+    return g;
+  }
+  function gStarsTotal() { var g = gGame(), t = 0; Object.keys(g.stars).forEach(function (k) { t += +g.stars[k] || 0; }); return t; }
+  function renderPromo() {
+    var g = gGame(), box = $('#gPromoLvl'); if (!box) return;
+    box.textContent = '';
+    box.append(el('span', { text: 'Түвшин' }), ' ' + g.cur + ' / ' + gBuild().length + '  ·  ★ ' + gStarsTotal());
+  }
+  $('#gPromo').addEventListener('click', function () { showView('game'); window.scrollTo(0, 0); });
+
+  function gScript(c) { return /[ァ-ヺー]/.test(c) ? G_KATA : G_HIRA; }
+  function gWordSetup() {
+    var w = gs.words[gs.wi], chars = Array.from(w.kana), n = chars.length, rnd = gRand(gHash(w.id) ^ gs.lvl);
+    var giveN = gs.lvl > G_FILL ? 0 : n <= 2 ? n - 1 : n <= 4 ? 2 : 3;
+    var idx = chars.map(function (c, i) { return i; });
+    for (var i = idx.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+    var given = {}; idx.slice(0, giveN).forEach(function (i) { given[i] = true; });
+    gs.slots = chars.map(function (c, i) { return { ch: c, given: !!given[i], val: null }; });
+    var need = gs.slots.filter(function (s) { return !s.given; }).map(function (s) { return s.ch; });
+    var extra = gs.lvl <= 50 ? 2 : gs.lvl <= G_FILL ? 3 : gs.lvl <= 500 ? 4 : 5;
+    extra = Math.max(0, Math.min(extra, 14 - need.length));
+    var pool = gScript(need[0] || chars[0]), tiles = need.slice(), tries = 0;
+    while (extra > 0 && tries++ < 200) {
+      var c = pool.charAt(Math.floor(Math.random() * pool.length));
+      if (tiles.indexOf(c) < 0) { tiles.push(c); extra--; }
+    }
+    gs.tiles = shuffle(tiles).map(function (c) { return { ch: c, used: false }; });
+    gs.locked = false;
+  }
+  function gStart(lvl) {
+    var L = gBuild(); if (!L.length) return;
+    clearTimeout(gTimer);
+    lvl = Math.max(1, Math.min(lvl, L.length));
+    var g = gGame(); g.cur = lvl; save();
+    gs = { lvl: lvl, words: L[lvl - 1], wi: 0, lives: G_LIVES, slots: [], tiles: [], locked: false };
+    gWordSetup();
+    $('#gPlay').hidden = false; $('#gDone').hidden = true; $('#gMap').hidden = true;
+    gRender();
+  }
+  function openGame() {
+    var g = gGame();
+    if (!gs || gs.lvl !== g.cur) gStart(g.cur);
+  }
+  function gRender() {
+    var w = gs.words[gs.wi], fill = gs.lvl <= G_FILL;
+    $('#gLvlNo').textContent = gs.lvl; $('#gLvlOf').textContent = '/ ' + gLevels.length;
+    $('#gMode').textContent = fill ? 'Үсэг нөх' : 'Утгаар таа';
+    var hs = $('#gHearts'); hs.textContent = '';
+    for (var i = 0; i < G_LIVES; i++) hs.append(el('span', { class: i < gs.lives ? '' : 'off', text: '❤️' }));
+    hs.setAttribute('aria-label', gs.lives + ' / ' + G_LIVES);
+    var dots = $('#gDots'); dots.textContent = '';
+    gs.words.forEach(function (x, i) { dots.append(el('i', { class: i < gs.wi ? 'ok' : i === gs.wi ? 'on' : '' })); });
+    $('#gPic').textContent = wordPic(w);
+    $('#gMean').textContent = w.mn;
+    $('#gCat').textContent = w.cat || '';
+    $('#gTip').textContent = fill ? 'Дутуу нүдийг доорх үсгээр бөглө.' : 'Утга, зургийг хараад үгийг бүтнээр нь бич.';
+    $('#gAns').hidden = true;
+    gRenderBoxes();
+  }
+  function gFirstEmpty() { for (var i = 0; i < gs.slots.length; i++) if (!gs.slots[i].given && gs.slots[i].val == null) return i; return -1; }
+  function gRenderBoxes() {
+    var bx = $('#gBoxes'), cur = gFirstEmpty(); bx.textContent = '';
+    gs.slots.forEach(function (s, i) {
+      var b = el('button', { type: 'button', class: 'gbox' + (s.given ? ' given' : '') + (i === cur && !gs.locked ? ' cur' : '') + (s.st ? ' ' + s.st : '') });
+      b.textContent = s.given ? s.ch : s.val != null ? gs.tiles[s.val].ch : '';
+      if (s.given || s.val == null) b.setAttribute('aria-label', s.given ? s.ch : '_');
+      b.addEventListener('click', function () { if (!gs.locked && !s.given && s.val != null) { gs.tiles[s.val].used = false; s.val = null; s.st = ''; gRenderBoxes(); } });
+      bx.append(b);
+    });
+    var tl = $('#gTiles'); tl.textContent = '';
+    gs.tiles.forEach(function (t, i) {
+      var b = el('button', { type: 'button', class: 'gtile', text: t.ch });
+      b.disabled = t.used || gs.locked;
+      b.addEventListener('click', function () { gPlace(i); });
+      tl.append(b);
+    });
+    $('#gHint').disabled = gs.locked || gs.lives <= 1;
+  }
+  function gPlace(ti) {
+    if (gs.locked || gs.tiles[ti].used) return;
+    var k = gFirstEmpty(); if (k < 0) return;
+    gs.slots[k].val = ti; gs.slots[k].st = ''; gs.tiles[ti].used = true;
+    gRenderBoxes();
+    if (gFirstEmpty() < 0) gCheck();
+  }
+  function gCheck() {
+    var w = gs.words[gs.wi];
+    var ok = gs.slots.every(function (s) { return s.given || gs.tiles[s.val].ch === s.ch; });
+    if (ok) {
+      gs.locked = true;
+      gs.slots.forEach(function (s) { s.st = 'ok'; });
+      gRenderBoxes();
+      var a = $('#gAns'); a.textContent = '';
+      a.append(el('strong', { text: 'Зөв!', style: 'color:var(--good)' }), el('span', { class: 'jp', lang: 'ja', text: w.jp }),
+        el('span', { class: 'romaji', text: [w.kana !== w.jp ? w.kana : '', w.romaji].filter(Boolean).join(' · ') }));
+      a.hidden = false;
+      speak(w.kana || w.jp);
+      gTimer = setTimeout(gAfterWord, 1600);
+      return;
+    }
+    gs.lives--;
+    store.wrong[w.id] = (store.wrong[w.id] || 0) + 1; save();
+    gs.slots.forEach(function (s) { if (!s.given && gs.tiles[s.val].ch !== s.ch) s.st = 'bad'; });
+    gs.locked = true;
+    gRenderBoxes();
+    var bx = $('#gBoxes'); bx.classList.remove('shake'); void bx.offsetWidth; bx.classList.add('shake');
+    var hs = $('#gHearts').children; if (hs[gs.lives]) hs[gs.lives].className = 'off';
+    $('#gHearts').setAttribute('aria-label', gs.lives + ' / ' + G_LIVES);
+    gTimer = setTimeout(function () {
+      if (gs.lives <= 0) { gFinish(false); return; }
+      gs.slots.forEach(function (s) { if (s.st === 'bad') { gs.tiles[s.val].used = false; s.val = null; s.st = ''; } });
+      gs.locked = false;
+      gRenderBoxes();
+    }, 800);
+  }
+  function gAfterWord() {
+    gs.wi++;
+    if (gs.wi >= gs.words.length) { gFinish(true); return; }
+    gWordSetup(); gRender();
+  }
+  $('#gHint').addEventListener('click', function () {
+    if (gs.locked || gs.lives <= 1) return;
+    var k = -1;
+    for (var i = 0; i < gs.slots.length; i++) { var s = gs.slots[i]; if (!s.given && (s.val == null || gs.tiles[s.val].ch !== s.ch)) { k = i; break; } }
+    if (k < 0) return;
+    var slot = gs.slots[k];
+    if (slot.val != null) { gs.tiles[slot.val].used = false; slot.val = null; }
+    var t = -1;
+    gs.tiles.forEach(function (x, i) { if (t < 0 && !x.used && x.ch === slot.ch) t = i; });
+    if (t < 0) {
+      gs.slots.forEach(function (s) { if (t < 0 && !s.given && s.val != null && gs.tiles[s.val].ch === slot.ch && s.ch !== slot.ch) { t = s.val; s.val = null; s.st = ''; } });
+    }
+    if (t >= 0) gs.tiles[t].used = true;
+    slot.given = true; slot.val = null; slot.st = '';
+    gs.lives--;
+    gRender();
+    if (gFirstEmpty() < 0) gCheck();
+  });
+  function gFinish(won) {
+    var g = gGame(), L = gLevels.length;
+    $('#gPlay').hidden = true; $('#gDone').hidden = false;
+    var st = $('#gStars'); st.textContent = '';
+    if (won) {
+      g.stars[gs.lvl] = Math.max(+g.stars[gs.lvl] || 0, gs.lives);
+      if (gs.lvl < L) { g.max = Math.max(g.max, gs.lvl + 1); g.cur = gs.lvl + 1; }
+      save();
+      for (var i = 0; i < 3; i++) st.append(el('span', { class: i < gs.lives ? '' : 'off', text: '⭐' }));
+      $('#gDoneTitle').textContent = gs.lvl >= L ? 'Бүх түвшнийг давлаа!' : 'Түвшин давлаа!';
+    } else {
+      $('#gDoneTitle').textContent = 'Боломж дууслаа';
+    }
+    var p = $('#gDoneText'); p.textContent = '';
+    gs.words.forEach(function (w, i) {
+      if (!won && i > gs.wi) return;
+      if (i) p.append(el('br'));
+      p.append(el('span', { class: 'jp', lang: 'ja', text: w.jp }), ' ' + (w.kana !== w.jp ? w.kana + ' ' : '') + '— ' + w.mn);
+    });
+    $('#gNext').hidden = !(gs.lvl < L && g.max > gs.lvl);
+    renderPromo();
+  }
+  $('#gRetry').addEventListener('click', function () { gStart(gs.lvl); });
+  $('#gNext').addEventListener('click', function () { gStart(gs.lvl + 1); });
+
+  function gRenderMap() {
+    var g = gGame(), L = gLevels.length, pages = Math.ceil(L / G_PAGE);
+    gMapPage = Math.max(0, Math.min(gMapPage, pages - 1));
+    var a = gMapPage * G_PAGE + 1, b = Math.min(L, a + G_PAGE - 1);
+    $('#gRange').textContent = a + ' – ' + b;
+    $('#gPrev').disabled = gMapPage === 0; $('#gFwd').disabled = gMapPage >= pages - 1;
+    var box = $('#gCells'); box.textContent = '';
+    for (var n = a; n <= b; n++) (function (n) {
+      var s = +g.stars[n] || 0;
+      var c = el('button', { type: 'button', class: 'gcell' + (n === g.cur ? ' cur' : '') }, String(n), el('small', { text: s ? '★★★'.slice(0, s) : n <= g.max ? '' : '🔒' }));
+      c.disabled = n > g.max;
+      c.addEventListener('click', function () { gStart(n); });
+      box.append(c);
+    })(n);
+    $('#gMapSum').textContent = '★ ' + gStarsTotal() + ' / ' + L * 3;
+  }
+  $('#gMapBtn').addEventListener('click', function () {
+    clearTimeout(gTimer);
+    gMapPage = Math.floor((gGame().cur - 1) / G_PAGE);
+    $('#gPlay').hidden = true; $('#gDone').hidden = true; $('#gMap').hidden = false;
+    gRenderMap();
+  });
+  $('#gPrev').addEventListener('click', function () { gMapPage--; gRenderMap(); });
+  $('#gFwd').addEventListener('click', function () { gMapPage++; gRenderMap(); });
+  $('#gBack').addEventListener('click', function () { gStart(gGame().cur); });
+  document.addEventListener('keydown', function (e) {
+    if ($('#view-game').hidden || $('#gPlay').hidden || !gs || gs.locked || e.metaKey || e.ctrlKey || e.altKey) return;
+    var tag = e.target && e.target.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.key === 'Backspace') {
+      for (var i = gs.slots.length - 1; i >= 0; i--) { var s = gs.slots[i]; if (!s.given && s.val != null) { gs.tiles[s.val].used = false; s.val = null; s.st = ''; e.preventDefault(); gRenderBoxes(); return; } }
+    } else if (e.key && Array.from(e.key).length === 1) {
+      for (var j = 0; j < gs.tiles.length; j++) if (!gs.tiles[j].used && gs.tiles[j].ch === e.key) { e.preventDefault(); gPlace(j); return; }
+    }
+  });
+
   /* remember the last chosen filters */
   var PREF_IDS = ['lLevel', 'lCat', 'lMode', 'qLevel', 'qCat', 'qScope', 'qCount', 'qDir', 'sLevel', 'gLevel', 'kScript', 'kGroup', 'lDir', 'lAuto'];
   refreshAll();
@@ -2286,7 +2611,7 @@ GRAMMAR = GRAMMAR.concat([
   /* account sync: progress, quiz results and own words (filter/language prefs stay on this device) */
   window.kotobaData = {
     get: function () {
-      return JSON.parse(JSON.stringify({ known: store.known, wrong: store.wrong, custom: store.custom, results: store.results }));
+      return JSON.parse(JSON.stringify({ known: store.known, wrong: store.wrong, custom: store.custom, results: store.results, game: store.game }));
     },
     set: function (o) {
       if (!o || typeof o !== 'object') return;
@@ -2294,6 +2619,7 @@ GRAMMAR = GRAMMAR.concat([
       store.wrong = o.wrong && typeof o.wrong === 'object' ? o.wrong : {};
       store.custom = Array.isArray(o.custom) ? o.custom : [];
       store.results = Array.isArray(o.results) ? o.results : [];
+      store.game = o.game && typeof o.game === 'object' ? o.game : {};
       save(true);
       try { refreshAll(); buildLearn(); renderHome(); } catch (e) { console.error(e); }
     }
@@ -2353,12 +2679,15 @@ var SUPABASE_KEY = 'sb_publishable_mZ3-yOcid4MBqvOg4_UWJw_-vqR91ao';            
 
   // Combine two copies: a word known on either device stays known, own words and results are joined.
   function merge(a, b) {
-    var o = { known: {}, wrong: {}, custom: [], results: [] }, ids = {}, seen = {};
+    var o = { known: {}, wrong: {}, custom: [], results: [], game: { max: 1, stars: {} } }, ids = {}, seen = {};
     [a, b].forEach(function (x) {
       x = x || {};
       Object.keys(x.known || {}).forEach(function (k) { if (x.known[k]) o.known[k] = true; });
       Object.keys(x.wrong || {}).forEach(function (k) { o.wrong[k] = Math.max(o.wrong[k] || 0, +x.wrong[k] || 0); });
       (Array.isArray(x.custom) ? x.custom : []).forEach(function (w) { if (w && w.id && !ids[w.id]) { ids[w.id] = 1; o.custom.push(w); } });
+      var g = x.game && typeof x.game === 'object' ? x.game : {};
+      o.game.max = Math.max(o.game.max, +g.max || 1);
+      Object.keys(g.stars || {}).forEach(function (k) { o.game.stars[k] = Math.max(o.game.stars[k] || 0, +g.stars[k] || 0); });
       (Array.isArray(x.results) ? x.results : []).forEach(function (r) {
         var k = r && (r.t + ':' + r.s + ':' + r.n);
         if (r && !seen[k]) { seen[k] = 1; o.results.push(r); }
