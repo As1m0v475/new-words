@@ -152,29 +152,15 @@ details.panel form{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .home{display:flex;flex-direction:column;gap:14px;min-width:0}
 .tab-home{display:grid;place-items:center;padding:0}
 .brand h1{cursor:pointer}
-.wx-head,.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.wx-place{font-size:.85rem;color:var(--muted);overflow-wrap:anywhere;text-align:end}
-.wx-now{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"g m" "g x";column-gap:14px;align-items:center}
-.wx-glyph{grid-area:g;width:64px;height:64px;border-radius:14px;display:grid;place-items:center;background:var(--track);font:700 2.2rem/1 var(--jp);color:var(--accent)}
-.wx-main{grid-area:m;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.wx-main b{font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
-.wx-meta{grid-area:x;font-size:.85rem}
-.wx-days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.wx-day{background:var(--track);border-radius:10px;padding:8px 4px;text-align:center;font-size:.8rem;display:flex;flex-direction:column;gap:2px}
-.wx-day .g{font:700 1.2rem/1.2 var(--jp);color:var(--accent)}
-.wx-day b{font-variant-numeric:tabular-nums;white-space:nowrap}
-.wx-loc{align-self:flex-start}
-.cal-head h2{text-align:center;flex:1}
-.cal-nav{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:1.3rem;cursor:pointer}
-.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
-.cal-grid .wd{font-size:.72rem;color:var(--muted);padding-bottom:4px}
-.cal-grid .wd.we{color:var(--seal)}
-.cal-d{position:relative;aspect-ratio:1;display:grid;place-items:center;border-radius:10px;font-size:.92rem;font-variant-numeric:tabular-nums}
-.cal-d.we{color:var(--seal)}
-.cal-d.now{background:var(--accent);color:var(--accent-ink);font-weight:700}
-.cal-d.q::after,.cal-dot{content:"";position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--good)}
-.cal-dot{position:relative;display:inline-block;bottom:auto;left:auto;margin:0 4px 1px 0;vertical-align:middle}
-.cal-note{margin:0;font-size:.8rem}
+.wp-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wp-cat{font-size:.8rem;color:var(--muted);text-align:end;overflow-wrap:anywhere}
+.wp-now{display:flex;align-items:center;gap:16px;min-width:0}
+.wp-pic{flex:none;width:104px;height:104px;border-radius:20px;display:grid;place-items:center;background:var(--track);font-size:3.6rem;line-height:1}
+.wp-main{display:flex;flex-direction:column;gap:4px;min-width:0}
+.wp-word{font:700 1.5rem/1.2 var(--jp);overflow-wrap:anywhere}
+.wp-mn{font-size:1.05rem;font-weight:600;overflow-wrap:anywhere}
+.wp-en{font-size:.88rem}
+.wp-en:empty{display:none}
 .stack{display:flex;flex-direction:column;gap:14px;min-width:0}
 .kgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .kgrid.three{grid-template-columns:repeat(3,1fr)}
@@ -425,24 +411,16 @@ body{margin:0}
         <div class="bar" role="progressbar" aria-label="Мэдсэн үгийн хувь" id="pWrap"><i id="pBar"></i></div>
       </div>
     </section>
-    <section class="wx panel" aria-labelledby="wxTitle">
-      <div class="wx-head"><h2 id="wxTitle">Цаг агаар</h2><span class="wx-place" id="wxPlace">…</span></div>
-      <div class="wx-now">
-        <span class="wx-glyph" id="wxGlyph" lang="ja" aria-hidden="true">天</span>
-        <div class="wx-main"><b id="wxTemp">–°</b><span id="wxDesc" class="m-sub">Ачааллаж байна…</span></div>
-        <div class="wx-meta m-sub" id="wxMeta"></div>
+    <section class="wp panel" aria-labelledby="wpTitle">
+      <div class="wp-head"><h2 id="wpTitle">Үгийн утга</h2><span class="wp-cat" id="wpCat"></span></div>
+      <div class="wp-now">
+        <span class="wp-pic" id="wpPic" role="img" aria-label=""></span>
+        <div class="wp-main">
+          <b class="wp-word" id="wpWord" lang="ja"></b>
+          <span class="wp-mn" id="wpMn"></span>
+          <span class="wp-en m-sub" id="wpEn" lang="en"></span>
+        </div>
       </div>
-      <div class="wx-days" id="wxDays"></div>
-      <button type="button" class="btn small wx-loc" id="wxLoc">Миний байршлаар харах</button>
-    </section>
-    <section class="cal panel" aria-labelledby="calTitle">
-      <div class="cal-head">
-        <button type="button" class="cal-nav" id="calPrev" aria-label="Өмнөх сар">‹</button>
-        <h2 id="calTitle"></h2>
-        <button type="button" class="cal-nav" id="calNext" aria-label="Дараагийн сар">›</button>
-      </div>
-      <div class="cal-grid" id="calGrid"></div>
-      <p class="m-sub cal-note"><i class="cal-dot"></i> Шалгалт өгсөн өдөр</p>
     </section>
   </section>
 
@@ -617,104 +595,6 @@ body{margin:0}
   </section>
   <p class="foot">Кана болон гар бичмэл таних зураасны өгөгдөл: KanjiVG (CC BY-SA 3.0). Ханзны зураас: Hanzi Writer, Make Me a Hanzi. Англи утга: <a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project">JMdict</a> (EDRDG, CC BY-SA 4.0).</p>
 </main>
-<script>
-/* ---------- home: weather (Open-Meteo + BigDataCloud, no key) ---------- */
-(function () {
-  'use strict';
-  var KEY = 'kotoba-loc', UB = { lat: 47.92, lon: 106.92, name: 'Улаанбаатар', src: 'default' };
-  var GEO = 'https://api.bigdatacloud.net/data/reverse-geocode-client';
-  var W = [[0, '晴', 'Цэлмэг'], [1, '晴', 'Ихэвчлэн цэлмэг'], [2, '曇', 'Багавтар үүлтэй'], [3, '曇', 'Үүлэрхэг'], [45, '霧', 'Манантай'], [48, '霧', 'Хярууны манан'],
-    [51, '雨', 'Шиврээ бороо'], [53, '雨', 'Шиврээ бороо'], [55, '雨', 'Шиврээ бороо'], [56, '雨', 'Хүйтэн шиврээ'], [57, '雨', 'Хүйтэн шиврээ'],
-    [61, '雨', 'Бага зэргийн бороо'], [63, '雨', 'Бороо'], [65, '雨', 'Аадар бороо'], [66, '雨', 'Хүйтэн бороо'], [67, '雨', 'Хүйтэн бороо'],
-    [71, '雪', 'Бага зэргийн цас'], [73, '雪', 'Цас'], [75, '雪', 'Их цас'], [77, '雪', 'Цасан ширхэг'], [80, '雨', 'Бороо (түр)'], [81, '雨', 'Бороо (түр)'], [82, '雨', 'Хүчтэй аадар'],
-    [85, '雪', 'Цас (түр)'], [86, '雪', 'Их цас (түр)'], [95, '雷', 'Аянга цахилгаан'], [96, '雷', 'Аянга, мөндөр'], [99, '雷', 'Аянга, мөндөр']];
-  function code(c) { for (var i = 0; i < W.length; i++) if (W[i][0] === c) return W[i]; return [c, '天', '']; }
-  function $(id) { return document.getElementById(id); }
-  if (!$('wxTemp')) return;
-  var cur = null, timer = null;
-  function lang() { var l = document.documentElement.lang; return l === 'ja' || l === 'en' ? l : 'mn'; }
-  function saved() { try { var o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o.lat === 'number' && typeof o.lon === 'number') return o; } catch (e) {} return null; }
-  function keep(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
-  function json(url) { return fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
-  function placeName(g) {
-    var n = g.city || g.locality || g.principalSubdivision || '';
-    if (g.countryCode && g.countryCode !== 'MN' && g.countryName && n.indexOf(g.countryName) < 0) n = n ? n + ', ' + g.countryName : g.countryName;
-    return n;
-  }
-  /* coordinates -> place name in the page language; without coordinates the service locates the visitor by IP */
-  function geocode(lat, lon) {
-    var q = '?localityLanguage=' + lang();
-    if (typeof lat === 'number') q += '&latitude=' + lat.toFixed(4) + '&longitude=' + lon.toFixed(4);
-    return json(GEO + q).then(function (g) {
-      if (typeof g.latitude !== 'number') throw 0;
-      return { lat: typeof lat === 'number' ? lat : g.latitude, lon: typeof lon === 'number' ? lon : g.longitude, name: placeName(g) };
-    });
-  }
-  function gps(ok, bad) {
-    if (!navigator.geolocation) { bad(); return; }
-    navigator.geolocation.getCurrentPosition(function (p) { ok(p.coords.latitude, p.coords.longitude); }, bad, { timeout: 10000, maximumAge: 600000 });
-  }
-  function fromGps(lat, lon) {
-    var o = { lat: lat, lon: lon, name: '', src: 'gps' };
-    geocode(lat, lon).then(function (g) { o.name = g.name; }, function () {}).then(function () { keep(o); show(o); });
-  }
-  function fromIp() {
-    geocode().then(function (g) { show({ lat: g.lat, lon: g.lon, name: g.name, src: 'ip' }); }, function () { show(saved() || UB); });
-  }
-  /* pick location: saved GPS (user pressed the button) > GPS if already allowed > IP > Ulaanbaatar */
-  function locate() {
-    var s = saved();
-    if (s && s.src === 'gps') {
-      show(s);
-      if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({ name: 'geolocation' }).then(function (p) { if (p.state === 'granted') gps(fromGps, function () {}); }, function () {});
-      return;
-    }
-    if (navigator.permissions && navigator.permissions.query) {
-      navigator.permissions.query({ name: 'geolocation' }).then(function (p) {
-        if (p.state === 'granted') gps(fromGps, fromIp); else fromIp();
-      }, fromIp);
-    } else fromIp();
-  }
-  function day(iso) { var p = iso.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); return ['Ня', 'Да', 'Мя', 'Лх', 'Пү', 'Ба', 'Бя'][d.getDay()]; }
-  function fail() { $('wxDesc').textContent = 'Цаг агаарыг ачаалж чадсангүй.'; }
-  function show(l) {
-    cur = l;
-    $('wxPlace').textContent = l.name || (l.lat.toFixed(2) + ', ' + l.lon.toFixed(2));
-    var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + l.lat.toFixed(3) + '&longitude=' + l.lon.toFixed(3) +
-      '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m' +
-      '&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=4&wind_speed_unit=ms';
-    json(url).then(function (d) {
-      var c = d.current, w = code(c.weather_code);
-      $('wxGlyph').textContent = w[1];
-      $('wxTemp').textContent = Math.round(c.temperature_2m) + '°';
-      $('wxDesc').textContent = w[2];
-      $('wxMeta').textContent = 'Мэдрэгдэх ' + Math.round(c.apparent_temperature) + '° · Салхи ' + Math.round(c.wind_speed_10m) + ' м/с · Чийг ' + Math.round(c.relative_humidity_2m) + '%';
-      var box = $('wxDays'); box.textContent = '';
-      d.daily.time.forEach(function (t, i) {
-        var e = document.createElement('div'); e.className = 'wx-day';
-        var a = document.createElement('span'); a.textContent = i ? day(t) : 'Өнөөдөр';
-        var g = document.createElement('span'); g.className = 'g'; g.lang = 'ja'; g.textContent = code(d.daily.weather_code[i])[1];
-        var b = document.createElement('b'); b.textContent = Math.round(d.daily.temperature_2m_max[i]) + '° / ' + Math.round(d.daily.temperature_2m_min[i]) + '°';
-        e.append(a, g, b); box.append(e);
-      });
-    }).catch(fail);
-    clearTimeout(timer);
-    timer = setTimeout(function () { if (cur) show(cur); }, 30 * 60 * 1000);
-  }
-  $('wxLoc').addEventListener('click', function () {
-    $('wxDesc').textContent = 'Байршил тогтоож байна…';
-    gps(fromGps, function () { $('wxDesc').textContent = 'Байршил авах зөвшөөрөл олдсонгүй.'; setTimeout(function () { show(cur || UB); }, 1500); });
-  });
-  /* re-fetch the place name when the site language changes */
-  var lastLang = lang();
-  new MutationObserver(function () {
-    var l = lang(); if (l === lastLang || !cur || cur.src === 'default') return; lastLang = l;
-    geocode(cur.lat, cur.lon).then(function (g) { cur.name = g.name; if (cur.src === 'gps') keep(cur); $('wxPlace').textContent = g.name; }, function () {});
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  document.addEventListener('visibilitychange', function () { if (!document.hidden && cur) show(cur); });
-  locate();
-})();
-</script>
 
 <div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheetbox">
@@ -926,6 +806,19 @@ function startApp(ROWS) {
 
   /* ---------- progress ---------- */
   var tdOff = 0;
+  /* picture for the word of the day: emoji matched on the English meaning, else on the category */
+  var PIC = {"thank you":"🙏","menu":"📋","hello":"👋","good morning":"🌅","farewell":"👋","goodbye":"👋","excuse me":"🙇","sorry":"🙇","no":"🙅","yes":"🙆","welcome home":"🏡","good night":"🌙","good evening":"🌆","i":"🙋","me":"🙋","you":"🫵","he":"👨","she":"👩","friend":"🤝","teacher":"🧑‍🏫","student":"🧑‍🎓","family":"👨‍👩‍👧","mother":"👩","father":"👨","older brother":"👦","younger brother":"👦","older sister":"👧","younger sister":"👧","brother":"👦","sister":"👧","child":"🧒","children":"🧒","baby":"👶","man":"👨","woman":"👩","person":"🧑","people":"👥","grandfather":"👴","grandmother":"👵","husband":"🤵","wife":"👰","doctor":"🧑‍⚕️","nurse":"🧑‍⚕️","police":"👮","police officer":"👮","boy":"👦","girl":"👧","adult":"🧑","old person":"🧓","king":"🤴","queen":"👸","soldier":"💂","cook":"🧑‍🍳","chef":"🧑‍🍳","singer":"🎤","artist":"🧑‍🎨","scientist":"🧑‍🔬","farmer":"🧑‍🌾","pilot":"🧑‍✈️","firefighter":"🧑‍🚒","customer":"🛍️","guest":"🛎️","lover":"💑","couple":"💑","boss":"🧑‍💼","employee":"🧑‍💼","company employee":"🧑‍💼","water":"💧","tea":"🍵","cooked rice":"🍚","rice":"🍚","meal":"🍱","meat":"🍖","flesh":"🍖","fish":"🐟","vegetable":"🥦","fruit":"🍎","milk":"🥛","bread":"🍞","egg":"🥚","coffee":"☕","beer":"🍺","alcohol":"🍶","sake":"🍶","wine":"🍷","juice":"🧃","fruit juice":"🧃","apple":"🍎","orange":"🍊","banana":"🍌","strawberry":"🍓","grape":"🍇","grapes":"🍇","peach":"🍑","watermelon":"🍉","lemon":"🍋","cake":"🍰","sweets":"🍬","candy":"🍬","confectionery":"🍬","chocolate":"🍫","ice cream":"🍨","noodles":"🍜","ramen":"🍜","soup":"🍲","curry":"🍛","sushi":"🍣","salt":"🧂","sugar":"🍬","butter":"🧈","cheese":"🧀","chicken":"🐔","beef":"🥩","pork":"🥓","potato":"🥔","carrot":"🥕","tomato":"🍅","onion":"🧅","mushroom":"🍄","corn":"🌽","breakfast":"🍳","lunch":"🍱","dinner":"🍽️","food":"🍱","dish":"🍽️","sandwich":"🥪","hamburger":"🍔","pizza":"🍕","salad":"🥗","lunch box":"🍱","snack":"🍿","drink":"🥤","to eat":"🍽️","to drink":"🥤","to cook":"🍳","school":"🏫","station":"🚉","railway station":"🚉","train station":"🚉","house":"🏠","home":"🏠","book":"📕","telephone":"📞","telephone call":"📞","phone":"📞","car":"🚗","automobile":"🚗","store":"🏪","shop":"🏪","company":"🏢","office":"🏢","hospital":"🏥","bank":"🏦","post office":"🏣","hotel":"🏨","restaurant":"🍽️","library":"📚","park":"🏞️","museum":"🏛️","temple":"🛕","shrine":"⛩️","church":"⛪","castle":"🏯","tower":"🗼","bridge":"🌉","road":"🛣️","street":"🛣️","city":"🏙️","town":"🏘️","village":"🏡","country":"🗾","airport":"🛫","harbour":"⚓","harbor":"⚓","port":"⚓","sea":"🌊","ocean":"🌊","river":"🏞️","mountain":"⛰️","island":"🏝️","forest":"🌲","tree":"🌳","flower":"🌸","cherry blossom":"🌸","grass":"🌿","leaf":"🍃","garden":"🌷","room":"🚪","door":"🚪","window":"🪟","desk":"🪑","chair":"🪑","bed":"🛏️","table":"🪑","kitchen":"🍳","toilet":"🚽","bath":"🛁","bathroom":"🛁","shower":"🚿","key":"🔑","umbrella":"☂️","bag":"👜","luggage":"🧳","baggage":"🧳","suitcase":"🧳","wallet":"👛","money":"💴","yen":"💴","coin":"🪙","clock":"🕰️","watch":"⌚","glasses":"👓","shoes":"👟","hat":"👒","clothes":"👕","clothing":"👕","shirt":"👕","skirt":"👗","dress":"👗","coat":"🧥","trousers":"👖","pants":"👖","jeans":"👖","socks":"🧦","gloves":"🧤","scarf":"🧣","kimono":"👘","ring":"💍","pen":"🖊️","pencil":"✏️","paper":"📄","letter":"✉️","newspaper":"📰","magazine":"📖","notebook":"📓","dictionary":"📖","map":"🗺️","photograph":"📷","photo":"📷","camera":"📷","picture":"🖼️","painting":"🖼️","television":"📺","tv":"📺","radio":"📻","computer":"💻","personal computer":"💻","smartphone":"📱","mobile phone":"📱","cell phone":"📱","email":"📧","e-mail":"📧","internet":"🌐","music":"🎵","song":"🎶","guitar":"🎸","piano":"🎹","violin":"🎻","drum":"🥁","movie":"🎬","film":"🎞️","game":"🎮","ball":"⚽","soccer":"⚽","football":"⚽","baseball":"⚾","tennis":"🎾","basketball":"🏀","sport":"🏅","sports":"🏅","swimming":"🏊","pool":"🏊","ski":"⛷️","skiing":"⛷️","bicycle":"🚲","bus":"🚌","train":"🚆","taxi":"🚕","airplane":"✈️","aeroplane":"✈️","plane":"✈️","ship":"🚢","boat":"⛵","subway":"🚇","elevator":"🛗","stairs":"🪜","ticket":"🎫","passport":"🛂","travel":"🧳","trip":"🧳","journey":"🧳","gift":"🎁","present":"🎁","souvenir":"🎁","birthday":"🎂","party":"🎉","festival":"🎏","holiday":"🏖️","vacation":"🏖️","box":"📦","package":"📦","tape":"📼","cloud":"☁️","rain":"🌧️","snow":"❄️","snowfall":"❄️","wind":"🌬️","typhoon":"🌀","storm":"⛈️","thunder":"⚡","lightning":"⚡","sun":"☀️","moon":"🌙","star":"⭐","sky":"🌌","weather":"🌤️","fire":"🔥","earthquake":"🌋","volcano":"🌋","rainbow":"🌈","ice":"🧊","stone":"🪨","rock":"🪨","sand":"🏖️","earth":"🌍","world":"🌍","nature":"🌿","today":"📅","tomorrow":"📅","yesterday":"📅","morning":"🌅","evening":"🌆","night":"🌃","every day":"📆","now":"⏱️","time":"⏰","hour":"🕐","minute":"⏱️","second":"⏱️","week":"🗓️","month":"🗓️","year":"🗓️","season":"🍂","spring":"🌸","summer":"🌻","autumn":"🍁","fall":"🍁","winter":"⛄","calendar":"📅","immediately":"⚡","at last":"🏁","finally":"🏁","noon":"🕛","midnight":"🌑","weekend":"🛋️","future":"🔮","past":"⌛","history":"📜","modern times":"🏙️","dog":"🐕","cat":"🐈","bird":"🐦","horse":"🐎","cow":"🐄","cattle":"🐄","sheep":"🐑","pig":"🐖","goat":"🐐","rabbit":"🐇","mouse":"🐭","rat":"🐀","monkey":"🐒","bear":"🐻","tiger":"🐅","lion":"🦁","elephant":"🐘","fox":"🦊","wolf":"🐺","snake":"🐍","frog":"🐸","insect":"🐛","bug":"🐛","butterfly":"🦋","bee":"🐝","ant":"🐜","mosquito":"🦟","animal":"🐾","pet":"🐾","dragon":"🐉","whale":"🐋","turtle":"🐢","duck":"🦆","camel":"🐫","deer":"🦌","panda":"🐼","head":"🗣️","face":"🙂","eye":"👁️","eyes":"👀","ear":"👂","nose":"👃","mouth":"👄","tooth":"🦷","teeth":"🦷","tongue":"👅","hand":"✋","finger":"☝️","arm":"💪","leg":"🦵","foot":"🦶","hair":"💇","heart":"❤️","body":"🧍","stomach":"🫃","belly":"🫃","back":"🔙","bone":"🦴","brain":"🧠","lung":"🫁","blood":"🩸","illness":"🤒","sickness":"🤒","disease":"🦠","cold":"🥶","fever":"🤒","cough":"😷","medicine":"💊","injection":"💉","injury":"🩹","wound":"🩹","health":"💪","pain":"🤕","headache":"🤕","sleep":"😴","to sleep":"😴","tired":"😩","healthy":"💪","to go":"🚶","to come":"🚶","to walk":"🚶","to run":"🏃","to see":"👀","to look":"👀","to watch":"👀","to hear":"👂","to listen":"🎧","to read":"📖","to write":"✍️","to talk":"🗣️","to speak":"🗣️","to say":"💬","to buy":"🛒","to sell":"🏷️","to study":"📚","to learn":"📚","to teach":"🧑‍🏫","to work":"💼","to play":"🎲","to swim":"🏊","to fly":"🕊️","to sing":"🎤","to dance":"💃","to laugh":"😂","to smile":"😊","to cry":"😢","to weep":"😢","to think":"🤔","to understand":"💡","to know":"💡","to remember":"🧠","to forget":"❓","to wait":"⏳","to open":"🔓","to close":"🔒","to shut":"🔒","to begin":"🚀","to start":"🚀","to end":"🏁","to finish":"🏁","to stop":"🛑","to wash":"🧼","to clean":"🧹","to wear":"👕","to put on":"👕","to give":"🎁","to receive":"📥","to send":"📤","to take":"✋","to catch":"🤲","to throw":"🤾","to push":"👐","to pull":"🪢","to cut":"✂️","to make":"🛠️","to build":"🏗️","to fix":"🔧","to repair":"🔧","to drive":"🚗","to ride":"🚲","to climb":"🧗","to fish":"🎣","to love":"❤️","to like":"👍","to meet":"🤝","to help":"🤝","to call":"📞","to search":"🔍","to look for":"🔍","to find":"🔍","to calculate":"🧮","to count":"🔢","to pay":"💳","to rest":"🛋️","to live":"🏠","to die":"🥀","to be born":"👶","to grow":"🌱","to fall":"🍂","to rise":"📈","to win":"🏆","to lose":"😞","to fight":"🥊","to collect":"🧺","to gather":"🧺","to choose":"☝️","to decide":"✅","to answer":"💬","to ask":"❓","to question":"❓","to enter":"🚪","to exit":"🚪","to leave":"🚪","to return":"↩️","to arrive":"🏁","to turn":"↪️","to cross":"🚸","to stand":"🧍","to sit":"🪑","to wake up":"⏰","to get up":"⏰","to bathe":"🛁","to brush":"🪥","to shower":"🚿","to travel":"🧳","to move":"📦","to carry":"📦","to hold":"✊","to hit":"👊","to kick":"🦶","to jump":"🦘","to chase":"🏃","to run after":"🏃","to continue":"➡️","to operate":"🕹️","to participate":"🙋","to experience":"🌟","to draw":"🖍️","to paint":"🎨","to photograph":"📷","to boil":"♨️","to bake":"🍞","to grill":"🔥","to burn":"🔥","to borrow":"🤲","to lend":"🤲","to rent":"🔑","to use":"🛠️","to marry":"💍","to get married":"💍","to smoke":"🚬","to clean up":"🧹","to tidy up":"🧹","to check":"✅","to plant":"🌱","to grasp":"✊","to seize":"✊","to practice":"🏋️","to exercise":"🏋️","to invite":"💌","to promise":"🤞","to celebrate":"🎉","big":"🐘","large":"🐘","small":"🐜","little":"🐜","new":"✨","old":"🏚️","high":"🏔️","tall":"🦒","cheap":"🏷️","expensive":"💎","delicious":"😋","tasty":"😋","enjoyable":"🥳","fun":"🥳","busy":"🏃","hot":"🔥","warm":"☀️","cool":"🍃","beautiful":"🌸","pretty":"🌸","cute":"🥰","happy":"😄","glad":"😄","sad":"😢","angry":"😠","scary":"😱","frightening":"😱","afraid":"😨","interesting":"🤩","boring":"🥱","difficult":"🧗","hard":"🧗","easy":"👌","fast":"⚡","quick":"⚡","early":"🌅","slow":"🐢","late":"🐢","strong":"💪","weak":"🥀","long":"📏","short":"📐","heavy":"🏋️","light":"🪶","bright":"💡","dark":"🌑","clean":"🧼","dirty":"🧽","quiet":"🤫","noisy":"📢","loud":"📢","kind":"🤗","gentle":"🤗","wonderful":"🌟","splendid":"🌟","good":"👍","bad":"👎","sweet":"🍬","spicy":"🌶️","hot (spicy)":"🌶️","bitter":"☕","sour":"🍋","salty":"🧂","red":"🔴","blue":"🔵","white":"⚪","black":"⚫","yellow":"🟡","green":"🟢","sticky":"🍯","lonely":"🥺","dangerous":"⚠️","safe":"🛡️","free":"🆓","famous":"⭐","rich":"💰","poor":"🪙","sick":"🤒","full":"🈵","empty":"🈳","certain":"✅","sure":"✅","one":"1️⃣","two":"2️⃣","three":"3️⃣","four":"4️⃣","five":"5️⃣","six":"6️⃣","seven":"7️⃣","eight":"8️⃣","nine":"9️⃣","ten":"🔟","hundred":"💯","number":"🔢","question":"❓","problem":"❓","answer":"💬","promise":"🤞","decision":"✅","idea":"💡","dream":"💭","love":"❤️","luck":"🍀","good luck":"🍀","fortune":"🍀","war":"⚔️","peace":"🕊️","revolution":"✊","reputation":"⭐","fame":"⭐","income":"💰","investment":"📈","price":"🏷️","prices":"🏷️","cost":"🏷️","salary":"💰","tax":"🧾","receipt":"🧾","economy":"📊","competition":"🏆","contest":"🏆","victory":"🏆","match":"🏆","weight":"⚖️","law":"⚖️","court":"⚖️","politics":"🏛️","government":"🏛️","election":"🗳️","news":"📰","information":"ℹ️","lecture":"🧑‍🏫","class":"🏫","lesson":"📘","homework":"📝","test":"📝","exam":"📝","examination":"📝","graduate school":"🎓","university":"🎓","college":"🎓","graduation":"🎓","meeting":"🤝","conference":"🤝","work":"💼","job":"💼","occupation":"💼","plan":"🗒️","schedule":"🗓️","postponement":"⏸️","application":"📝","request":"🙏","rule":"📏","culture":"🎎","art":"🎨","science":"🔬","mathematics":"➗","language":"🗣️","japanese":"🗾","english":"🔤","word":"🔤","sentence":"📝","kanji":"🈯","electricity":"⚡","energy":"⚡","machine":"⚙️","robot":"🤖","factory":"🏭","industry":"🏭","society":"👥","religion":"🛐","god":"⛩️","heaven":"☁️","color":"🎨","colour":"🎨","shape":"🔷","sound":"🔊","voice":"🗣️","smell":"👃","taste":"👅","feeling":"💗","mind":"🧠","spirit":"✨","life":"🌱","death":"🥀","birth":"👶","age":"🎂","marriage":"💒","wedding":"💒","divorce":"💔","secret":"🤫","truth":"✅","lie":"🤥","mistake":"❌","success":"🏆","failure":"❌","safety":"🛡️","danger":"⚠️","accident":"💥","fire alarm":"🚨","emergency":"🚨","signal":"🚦","traffic light":"🚦","garbage":"🗑️","trash":"🗑️","recycling":"♻️","environment":"🌍","experience":"🌟","growth":"🌱","sightseeing":"📸","tourism":"📸","hobby":"🎨","reading":"📖","shopping":"🛍️","cooking":"🍳","laundry":"🧺","cleaning":"🧹","exercise":"🏋️","walk":"🚶","walking":"🚶","jogging":"🏃","dance":"💃","dancing":"💃","photography":"📷","concert":"🎤","temperature":"🌡️","degree":"🌡️","air":"💨","gas":"⛽","oil":"🛢️","gold":"🥇","silver":"🥈","iron":"⚙️","glass":"🥛","wood":"🪵","plastic":"🧴","cloth":"🧵","thread":"🧵","needle":"🪡","button":"🔘","soap":"🧼","towel":"🧻","mirror":"🪞","comb":"🪮","toothbrush":"🪥","light bulb":"💡","lamp":"💡","candle":"🕯️","battery":"🔋","plug":"🔌","scissors":"✂️","knife":"🔪","spoon":"🥄","fork":"🍴","chopsticks":"🥢","cup":"☕","bowl":"🥣","plate":"🍽️","bottle":"🍾","pot":"🍲","refrigerator":"🧊","fridge":"🧊","air conditioner":"❄️","washing machine":"🧺","vacuum cleaner":"🧹","fan":"🪭","stove":"🔥","heater":"🔥","building":"🏢","apartment":"🏢","floor":"🏢","roof":"🏠","wall":"🧱","entrance":"🚪","exit":"🚪","corner":"📐","left":"⬅️","right":"➡️","up":"⬆️","down":"⬇️","above":"⬆️","below":"⬇️","front":"⬆️","behind":"⬇️","north":"🧭","south":"🧭","east":"🧭","west":"🧭","direction":"🧭","inside":"📥","outside":"📤","center":"🎯","middle":"🎯","goal":"🎯","target":"🎯","purpose":"🎯","beginning":"🚀","end":"🏁","start":"🚀","finish":"🏁","line":"📏","circle":"⭕","dot":"⚫","point":"📍","place":"📍","address":"📍","location":"📍","position":"📍","area":"🗺️","region":"🗺️","japan":"🗾","foreign country":"🌏","abroad":"🌏","overseas":"🌏","foreigner":"🌏","nation":"🏳️","flag":"🚩"};
+  var CAT_PIC = { 'Нэр үг': '📘', 'Үйл үг': '🏃', 'Нийтлэг үг': '💬', 'Гадаад үг': '🌐', 'Тэмдэг нэр': '🎨', 'Газар, эд зүйл': '🏠', 'Хүмүүс': '🧑', 'Цаг хугацаа': '⏰', 'Ажил': '💼', 'Хоол хүнс': '🍱', 'Эрүүл мэнд': '🩺', 'Аялал': '✈️', 'Мэндчилгээ': '👋' };
+  function wordPic(w) {
+    var senses = String(w.en || '').toLowerCase().split(';');
+    for (var i = 0; i < senses.length; i++) {
+      var x = senses[i].replace(/\([^)]*\)/g, '').trim();
+      if (PIC[x]) return PIC[x];
+      x = x.replace(/^(to|a|an|the) /, '');
+      if (PIC[x]) return PIC[x];
+    }
+    return CAT_PIC[w.cat] || '📘';
+  }
   function renderToday() {
     var all = words(); if (!all.length) { $('#tdWord').textContent = '…'; return; }
     var d = new Date(), seed = d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate();
@@ -938,6 +831,12 @@ function startApp(ROWS) {
     $('#tdMn').textContent = w.mn;
     $('#tdLvl').textContent = w.level || '';
     $('#tdWord').dataset.say = w.kana || w.jp;
+    $('#wpPic').textContent = wordPic(w);
+    $('#wpPic').setAttribute('aria-label', w.mn);
+    $('#wpWord').textContent = w.jp;
+    $('#wpMn').textContent = w.mn;
+    $('#wpEn').textContent = w.en || '';
+    $('#wpCat').textContent = [w.cat, w.level].filter(Boolean).join(' · ');
   }
   $('#tdWord').addEventListener('click', function () { speak(this.dataset.say); });
   $('#tdSay').addEventListener('click', function () { speak($('#tdWord').dataset.say); });
@@ -977,28 +876,8 @@ function startApp(ROWS) {
   });
   $('.brand h1').addEventListener('click', function () { showView('home'); window.scrollTo(0, 0); });
 
-  /* ---------- home: calendar ---------- */
-  var calM = null;
-  function renderHome() {
-    var now = new Date();
-    if (!calM) calM = new Date(now.getFullYear(), now.getMonth(), 1);
-    var y = calM.getFullYear(), m = calM.getMonth();
-    $('#calTitle').textContent = y + ' оны ' + (m + 1) + '-р сар';
-    var qd = {};
-    store.results.forEach(function (r) { var d = new Date(r.t); qd[d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate()] = 1; });
-    var g = $('#calGrid'); g.textContent = '';
-    ['Да', 'Мя', 'Лх', 'Пү', 'Ба', 'Бя', 'Ня'].forEach(function (n, i) { g.append(el('span', { class: 'wd' + (i > 4 ? ' we' : ''), text: n })); });
-    var lead = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
-    for (var i = 0; i < lead; i++) g.append(el('span', {}));
-    for (var d = 1; d <= days; d++) {
-      var wd = (lead + d - 1) % 7, c = 'cal-d' + (wd > 4 ? ' we' : '');
-      if (y === now.getFullYear() && m === now.getMonth() && d === now.getDate()) c += ' now';
-      if (qd[y + '-' + m + '-' + d]) c += ' q';
-      g.append(el('span', { class: c, text: String(d) }));
-    }
-  }
-  $('#calPrev').addEventListener('click', function () { calM = new Date(calM.getFullYear(), calM.getMonth() - 1, 1); renderHome(); });
-  $('#calNext').addEventListener('click', function () { calM = new Date(calM.getFullYear(), calM.getMonth() + 1, 1); renderHome(); });
+  /* ---------- home ---------- */
+  function renderHome() { renderToday(); }
 
   /* ---------- learn ---------- */
   var learn = { queue: [], idx: 0, flipped: false };
@@ -2249,7 +2128,7 @@ GRAMMAR = GRAMMAR.concat([
     'Картыг дарж утгыг нь хар. «Дахин үзнэ» гэсэн үг дараа нь дахин гарна. Картын хоёр талын сумаар өмнөх, дараагийн үг рүү шилжинэ.': 'カードをタップして意味を確認。「もう一度」にした単語は後でまた出ます。PC：スペースで反転、←もう一度、→覚えた。',
     'Катакана (カタカナ)': 'カタカナ', 'Монгол утга': 'モンゴル語の意味', 'Монгол → Япон': 'モンゴル語 → 日本語',
     'Мэдсэн': '覚えた', 'Мэдсэн гэж тэмдэглэсэн': '覚えた単語', 'Мэдэхгүй үгс': '覚えていない単語', 'Нэмэх': '追加',
-    'Өнөөдрийн үг': '今日の単語', 'Өөр үг': '別の単語', 'Цаг агаар': '天気', 'Миний байршлаар харах': '現在地の天気', 'Шалгалт өгсөн өдөр': 'テストを受けた日', 'Нүүр': 'ホーム',
+    'Өнөөдрийн үг': '今日の単語', 'Өөр үг': '別の単語', 'Үгийн утга': '単語の意味', 'Нүүр': 'ホーム',
     'Романж → үсэг': 'ローマ字 → 文字', 'Сонсох': '発音', 'Түвшин': 'レベル', 'Төрөл': '種類',
     'Уншилт (кана), заавал биш': '読み（かな）、任意', 'Уншилт → ханз': '読み → 漢字', 'Хаах': '閉じる', 'Хайх': '検索',
     'Хамрах үг': '対象', 'Ханз бичих дараалал': '漢字の書き順', 'Ханз → уншилт': '漢字 → 読み',
@@ -2300,7 +2179,7 @@ GRAMMAR = GRAMMAR.concat([
     [/^«(.+)» нэмэгдлээ\. Ангилал: Миний үгс\.$/, '「$1」を追加しました（マイ単語）。'],
     [/^Утга: (.+)$/, '意味: $1']
   ];
-  var EN = { "Цэс": "Menu", "Бүртгэл": "Account", "Харанхуй горим": "Dark mode", "Үсэг": "Kana", "Хэлний түвшин": "Language level", "Шалгалтын дүн": "Quiz results", "Мэдсэн үг": "Known words", "Шалгалтын дундаж": "Quiz average", "Тохиргоо": "Settings", "‹ Буцах": "‹ Back", "Зочин": "Guest", "Түвшин бүрийн үгсийн хэдэн хувийг мэдсэн гэж тэмдэглэснийг харуулна. 80%-д хүрвэл дараагийн түвшин рүү шилжинэ.": "Shows what share of each level's words you have marked as known. Reach 80% to move up to the next level.", "Одоохондоо шалгалт өгөөгүй байна.": "You haven't taken a quiz yet.", "Шалгалт өгөх": "Take a quiz", "Бүх түвшин ✓": "All levels ✓", "N5 – N1 бүгд": "All of N5 – N1", "Бүх түвшин": "All levels", "Нийтлэг үг": "Common expressions", "Гадаад үг": "Loanwords", "Эрүүл мэнд": "Health", "Ажил": "Work", "Аялал": "Travel", "Цааш үзэх": "Show more", "N5 – N1 түвшний 3000 гаруй үг нэг дор. Түвшин нь ойролцоо тогтоосон.": "Over 3000 words from N5 to N1 in one place. Levels are approximate.", "«Харуулах» нь дарааллыг дахин үзүүлнэ. «Өөрөө бич» дээр хуруугаараа эсвэл хулганаар зураасыг дарааллаар нь зур.": "\"Show\" replays the stroke order. In \"Write it\" draw the strokes in order with your finger or mouse.", "Ёон (бага ゃゅょ)": "Yōon (small ゃゅょ)", "Ангилал": "Category", "Асуултын тоо": "Questions", "Бүлэг": "Group", "Бүх үг": "All words", "Бүх үгийг дахин үзэх": "Review all words again", "Бүх үгээ мэдсэн гэж тэмдэглэлээ. Шалгалт өгч, үнэхээр санаж байгаагаа шалга.": "You marked every word as known. Take a quiz to check you really remember them.", "Дакутэн, хандакутэн": "Dakuten & handakuten", "Дараах": "Next", "Дахин үзнэ": "Again", "Дээрх бүлгээр шалгуулах": "Quiz on this group", "Дүрэм": "Grammar", "Кана": "Kana", "Картыг дарж утгыг нь хар. «Дахин үзнэ» гэсэн үг дараа нь дахин гарна. Картын хоёр талын сумаар өмнөх, дараагийн үг рүү шилжинэ.": "Tap the card to see the meaning. Words marked \"Again\" come back later. Use the arrows on either side to move between words.", "Катакана (カタカナ)": "Katakana (カタカナ)", "Монгол утга": "Meaning", "Монгол → Япон": "English → Japanese", "Мэдсэн": "Known", "Мэдсэн гэж тэмдэглэсэн": "Marked as known", "Мэдэхгүй үгс": "Unknown words", "Нэмэх": "Add", "Өнөөдрийн үг": "Word of the day", "Өөр үг": "Another word", "Цаг агаар": "Weather", "Миний байршлаар харах": "Use my location", "Шалгалт өгсөн өдөр": "Quiz taken", "Нүүр": "Home", "Романж → үсэг": "Romaji → kana", "Сонсох": "Listen", "Түвшин": "Level", "Төрөл": "Type", "Уншилт (кана), заавал биш": "Reading (kana), optional", "Уншилт → ханз": "Reading → kanji", "Хаах": "Close", "Хайх": "Search", "Хамрах үг": "Words", "Ханз бичих дараалал": "Kanji stroke order", "Ханз → уншилт": "Kanji → reading", "Ханзны давхар шалгалт": "Mixed kanji quiz", "Харуулах": "Show", "Хирагана (ひらがな)": "Hiragana (ひらがな)", "Холимог": "Mixed", "Цээжлэх": "Study", "Шалгалт": "Quiz", "Шалгалт эхлүүлэх": "Start quiz", "Шалгалтын тохиргоо": "Quiz settings", "Шалгалтын төрөл": "Quiz type", "Энэ жагсаалтад үг үлдсэнгүй": "No words left in this list", "Явцыг арилгах": "Reset progress", "Япон бичлэг": "Japanese", "Япон үгийн дэвтэр": "Japanese Word Notebook", "Япон → Монгол": "Japanese → English", "Үгс": "Words", "Ханзыг гараар бичиж хайх": "Search kanji by handwriting", "Ханз бичих талбай": "Handwriting area", "Нэг ханзыг доорх нүдэнд бич. Таарсан ханзыг дарвал хайлтад нэмэгдэнэ.": "Write one kanji in the box below. Tap a match to add it to the search.", "Буцаах": "Undo", "Арилгах": "Clear", "Хайлтаас ⌫": "⌫ from search", "Ханзны өгөгдөл ачаалагдсангүй.": "Kanji data failed to load.", "Үгсийн сан": "Word list", "Бүгд": "All", "Өмнөх үг": "Previous word", "Дараагийн үг": "Next word", "Үндсэн 46": "Basic 46", "Үсгийг дарвал дуу гарч, бичих дараалал болон холбоотой үгс нээгдэнэ. ぢ, づ нь じ, ず-тэй адил дуудагдана.": "Tap a character to hear it and see its stroke order and related words. ぢ and づ sound the same as じ and ず.", "Холбоотой үгс": "Related words", "Дуудлага": "Audio", "Гараар": "Manual", "Автомат": "Auto", "Үсгийн шалгалт": "Kana quiz", "Үсэг → романж": "Kana → romaji", "Өөрийн үг нэмэх": "Add your own word", "Картын чиглэл": "Card direction", "Дарж япон хэлээр нь хар": "Tap to see the Japanese", "Дүрэм, утга, жишээ": "Grammar, meaning, example", "Мэдсэн үгийн хувь": "Share of known words", "Хэсэг": "Section", "Япон, монгол эсвэл англи үг": "Japanese, Mongolian or English", "Хэл": "Language", "Jisho дээр харах": "View on Jisho", "Алдаагүй. Маш сайн!": "No mistakes. Excellent!", "Алдсан үгс": "Missed words", "Алдсан үгсээ цээжлэх": "Study missed words", "Алдсан үсгүүд": "Missed characters", "Аль үсэг вэ?": "Which character?", "Ачаалж байна…": "Loading…", "Буруу": "Wrong", "Буруу, дахин оролд": "Wrong, try again", "Бүх ангилал": "All categories", "Дарж утгыг нь хар": "Tap to see the meaning", "Дахиад нэг удаа давтаад шалгая.": "Review once more and try again.", "Дүн харах": "See results", "Зураасны өгөгдөл ачаалагдсангүй.": "Stroke data failed to load.", "Зураасыг дарааллаар нь зур": "Draw the strokes in order", "Зөв!": "Correct!", "Зөв, дууслаа!": "Correct, done!", "Маш сайн байна!": "Great job!", "Миний үгс": "My words", "Мэдсэн тэмдэглэгээг бүгдийг арилгана. Баталгаажуулах бол дахин дар": "This clears every \"known\" mark. Tap again to confirm", "Мэдсэн ✓": "Known ✓", "Мэдсэн?": "Known?", "Романжийг сонго": "Choose the romaji", "Сайн байна. Алдсан үгсээ давтъя.": "Good. Let's review the missed words.", "Сонгосон нөхцөлд тохирох үг алга. «Бүх үг»-ийг сонгоно уу, эсвэл Цээжлэх хэсэгт үгээ тэмдэглэнэ үү.": "No words match these settings. Choose \"All words\", or mark words in Study.", "Тохирох дүрэм олдсонгүй.": "No matching grammar.", "Тохирох үг олдсонгүй.": "No matching words.", "Устгах": "Delete", "Утгыг нь сонго": "Choose the meaning", "Ханз бичих": "Stroke order", "Ханзны уншилтыг сонго": "Choose the kanji reading", "Хүснэгт рүү буцах": "Back to the chart", "Шинэ шалгалт": "New quiz", "Энэ уншилтад аль ханз таарах вэ?": "Which kanji matches this reading?", "Япон бичлэг болон монгол утгыг бөглөнө үү.": "Fill in the Japanese and the Mongolian meaning.", "Япон хэлээр аль нь вэ?": "Which is it in Japanese?", "катакана": "katakana", "хирагана": "hiragana", "Үсгийн шалгалтын дүн": "Kana quiz results", "Өөрөө бич": "Write it", "Мэндчилгээ": "Greetings", "Хүмүүс": "People", "Хоол хүнс": "Food", "Газар, эд зүйл": "Places & things", "Цаг хугацаа": "Time", "Үйл үг": "Verbs", "Тэмдэг нэр": "Adjectives", "Нэр үг": "Nouns", "Улаанбаатар": "Ulaanbaatar", "Таны байршил": "Your location", "Өнөөдөр": "Today", "Цаг агаарыг ачаалж чадсангүй.": "Couldn't load the weather.", "Байршил тогтоож байна…": "Finding your location…", "Байршил авах зөвшөөрөл олдсонгүй.": "Location permission was denied.", "Цэлмэг": "Clear", "Ихэвчлэн цэлмэг": "Mostly clear", "Багавтар үүлтэй": "Partly cloudy", "Үүлэрхэг": "Overcast", "Манантай": "Fog", "Хярууны манан": "Freezing fog", "Шиврээ бороо": "Drizzle", "Хүйтэн шиврээ": "Freezing drizzle", "Бага зэргийн бороо": "Light rain", "Бороо": "Rain", "Аадар бороо": "Heavy rain", "Хүйтэн бороо": "Freezing rain", "Бага зэргийн цас": "Light snow", "Цас": "Snow", "Их цас": "Heavy snow", "Цасан ширхэг": "Snow grains", "Бороо (түр)": "Showers", "Хүчтэй аадар": "Violent showers", "Цас (түр)": "Snow showers", "Их цас (түр)": "Heavy snow showers", "Аянга цахилгаан": "Thunderstorm", "Аянга, мөндөр": "Thunderstorm with hail", "Да": "Mon", "Мя": "Tue", "Лх": "Wed", "Пү": "Thu", "Ба": "Fri", "Бя": "Sat", "Ня": "Sun", "Өмнөх сар": "Previous month", "Дараагийн сар": "Next month" };
+  var EN = { "Цэс": "Menu", "Бүртгэл": "Account", "Харанхуй горим": "Dark mode", "Үсэг": "Kana", "Хэлний түвшин": "Language level", "Шалгалтын дүн": "Quiz results", "Мэдсэн үг": "Known words", "Шалгалтын дундаж": "Quiz average", "Тохиргоо": "Settings", "‹ Буцах": "‹ Back", "Зочин": "Guest", "Түвшин бүрийн үгсийн хэдэн хувийг мэдсэн гэж тэмдэглэснийг харуулна. 80%-д хүрвэл дараагийн түвшин рүү шилжинэ.": "Shows what share of each level's words you have marked as known. Reach 80% to move up to the next level.", "Одоохондоо шалгалт өгөөгүй байна.": "You haven't taken a quiz yet.", "Шалгалт өгөх": "Take a quiz", "Бүх түвшин ✓": "All levels ✓", "N5 – N1 бүгд": "All of N5 – N1", "Бүх түвшин": "All levels", "Нийтлэг үг": "Common expressions", "Гадаад үг": "Loanwords", "Эрүүл мэнд": "Health", "Ажил": "Work", "Аялал": "Travel", "Цааш үзэх": "Show more", "N5 – N1 түвшний 3000 гаруй үг нэг дор. Түвшин нь ойролцоо тогтоосон.": "Over 3000 words from N5 to N1 in one place. Levels are approximate.", "«Харуулах» нь дарааллыг дахин үзүүлнэ. «Өөрөө бич» дээр хуруугаараа эсвэл хулганаар зураасыг дарааллаар нь зур.": "\"Show\" replays the stroke order. In \"Write it\" draw the strokes in order with your finger or mouse.", "Ёон (бага ゃゅょ)": "Yōon (small ゃゅょ)", "Ангилал": "Category", "Асуултын тоо": "Questions", "Бүлэг": "Group", "Бүх үг": "All words", "Бүх үгийг дахин үзэх": "Review all words again", "Бүх үгээ мэдсэн гэж тэмдэглэлээ. Шалгалт өгч, үнэхээр санаж байгаагаа шалга.": "You marked every word as known. Take a quiz to check you really remember them.", "Дакутэн, хандакутэн": "Dakuten & handakuten", "Дараах": "Next", "Дахин үзнэ": "Again", "Дээрх бүлгээр шалгуулах": "Quiz on this group", "Дүрэм": "Grammar", "Кана": "Kana", "Картыг дарж утгыг нь хар. «Дахин үзнэ» гэсэн үг дараа нь дахин гарна. Картын хоёр талын сумаар өмнөх, дараагийн үг рүү шилжинэ.": "Tap the card to see the meaning. Words marked \"Again\" come back later. Use the arrows on either side to move between words.", "Катакана (カタカナ)": "Katakana (カタカナ)", "Монгол утга": "Meaning", "Монгол → Япон": "English → Japanese", "Мэдсэн": "Known", "Мэдсэн гэж тэмдэглэсэн": "Marked as known", "Мэдэхгүй үгс": "Unknown words", "Нэмэх": "Add", "Өнөөдрийн үг": "Word of the day", "Өөр үг": "Another word", "Үгийн утга": "Word meaning", "Нүүр": "Home", "Романж → үсэг": "Romaji → kana", "Сонсох": "Listen", "Түвшин": "Level", "Төрөл": "Type", "Уншилт (кана), заавал биш": "Reading (kana), optional", "Уншилт → ханз": "Reading → kanji", "Хаах": "Close", "Хайх": "Search", "Хамрах үг": "Words", "Ханз бичих дараалал": "Kanji stroke order", "Ханз → уншилт": "Kanji → reading", "Ханзны давхар шалгалт": "Mixed kanji quiz", "Харуулах": "Show", "Хирагана (ひらがな)": "Hiragana (ひらがな)", "Холимог": "Mixed", "Цээжлэх": "Study", "Шалгалт": "Quiz", "Шалгалт эхлүүлэх": "Start quiz", "Шалгалтын тохиргоо": "Quiz settings", "Шалгалтын төрөл": "Quiz type", "Энэ жагсаалтад үг үлдсэнгүй": "No words left in this list", "Явцыг арилгах": "Reset progress", "Япон бичлэг": "Japanese", "Япон үгийн дэвтэр": "Japanese Word Notebook", "Япон → Монгол": "Japanese → English", "Үгс": "Words", "Ханзыг гараар бичиж хайх": "Search kanji by handwriting", "Ханз бичих талбай": "Handwriting area", "Нэг ханзыг доорх нүдэнд бич. Таарсан ханзыг дарвал хайлтад нэмэгдэнэ.": "Write one kanji in the box below. Tap a match to add it to the search.", "Буцаах": "Undo", "Арилгах": "Clear", "Хайлтаас ⌫": "⌫ from search", "Ханзны өгөгдөл ачаалагдсангүй.": "Kanji data failed to load.", "Үгсийн сан": "Word list", "Бүгд": "All", "Өмнөх үг": "Previous word", "Дараагийн үг": "Next word", "Үндсэн 46": "Basic 46", "Үсгийг дарвал дуу гарч, бичих дараалал болон холбоотой үгс нээгдэнэ. ぢ, づ нь じ, ず-тэй адил дуудагдана.": "Tap a character to hear it and see its stroke order and related words. ぢ and づ sound the same as じ and ず.", "Холбоотой үгс": "Related words", "Дуудлага": "Audio", "Гараар": "Manual", "Автомат": "Auto", "Үсгийн шалгалт": "Kana quiz", "Үсэг → романж": "Kana → romaji", "Өөрийн үг нэмэх": "Add your own word", "Картын чиглэл": "Card direction", "Дарж япон хэлээр нь хар": "Tap to see the Japanese", "Дүрэм, утга, жишээ": "Grammar, meaning, example", "Мэдсэн үгийн хувь": "Share of known words", "Хэсэг": "Section", "Япон, монгол эсвэл англи үг": "Japanese, Mongolian or English", "Хэл": "Language", "Jisho дээр харах": "View on Jisho", "Алдаагүй. Маш сайн!": "No mistakes. Excellent!", "Алдсан үгс": "Missed words", "Алдсан үгсээ цээжлэх": "Study missed words", "Алдсан үсгүүд": "Missed characters", "Аль үсэг вэ?": "Which character?", "Ачаалж байна…": "Loading…", "Буруу": "Wrong", "Буруу, дахин оролд": "Wrong, try again", "Бүх ангилал": "All categories", "Дарж утгыг нь хар": "Tap to see the meaning", "Дахиад нэг удаа давтаад шалгая.": "Review once more and try again.", "Дүн харах": "See results", "Зураасны өгөгдөл ачаалагдсангүй.": "Stroke data failed to load.", "Зураасыг дарааллаар нь зур": "Draw the strokes in order", "Зөв!": "Correct!", "Зөв, дууслаа!": "Correct, done!", "Маш сайн байна!": "Great job!", "Миний үгс": "My words", "Мэдсэн тэмдэглэгээг бүгдийг арилгана. Баталгаажуулах бол дахин дар": "This clears every \"known\" mark. Tap again to confirm", "Мэдсэн ✓": "Known ✓", "Мэдсэн?": "Known?", "Романжийг сонго": "Choose the romaji", "Сайн байна. Алдсан үгсээ давтъя.": "Good. Let's review the missed words.", "Сонгосон нөхцөлд тохирох үг алга. «Бүх үг»-ийг сонгоно уу, эсвэл Цээжлэх хэсэгт үгээ тэмдэглэнэ үү.": "No words match these settings. Choose \"All words\", or mark words in Study.", "Тохирох дүрэм олдсонгүй.": "No matching grammar.", "Тохирох үг олдсонгүй.": "No matching words.", "Устгах": "Delete", "Утгыг нь сонго": "Choose the meaning", "Ханз бичих": "Stroke order", "Ханзны уншилтыг сонго": "Choose the kanji reading", "Хүснэгт рүү буцах": "Back to the chart", "Шинэ шалгалт": "New quiz", "Энэ уншилтад аль ханз таарах вэ?": "Which kanji matches this reading?", "Япон бичлэг болон монгол утгыг бөглөнө үү.": "Fill in the Japanese and the Mongolian meaning.", "Япон хэлээр аль нь вэ?": "Which is it in Japanese?", "катакана": "katakana", "хирагана": "hiragana", "Үсгийн шалгалтын дүн": "Kana quiz results", "Өөрөө бич": "Write it", "Мэндчилгээ": "Greetings", "Хүмүүс": "People", "Хоол хүнс": "Food", "Газар, эд зүйл": "Places & things", "Цаг хугацаа": "Time", "Үйл үг": "Verbs", "Тэмдэг нэр": "Adjectives", "Нэр үг": "Nouns", "Улаанбаатар": "Ulaanbaatar", "Таны байршил": "Your location", "Өнөөдөр": "Today", "Цаг агаарыг ачаалж чадсангүй.": "Couldn't load the weather.", "Байршил тогтоож байна…": "Finding your location…", "Байршил авах зөвшөөрөл олдсонгүй.": "Location permission was denied.", "Цэлмэг": "Clear", "Ихэвчлэн цэлмэг": "Mostly clear", "Багавтар үүлтэй": "Partly cloudy", "Үүлэрхэг": "Overcast", "Манантай": "Fog", "Хярууны манан": "Freezing fog", "Шиврээ бороо": "Drizzle", "Хүйтэн шиврээ": "Freezing drizzle", "Бага зэргийн бороо": "Light rain", "Бороо": "Rain", "Аадар бороо": "Heavy rain", "Хүйтэн бороо": "Freezing rain", "Бага зэргийн цас": "Light snow", "Цас": "Snow", "Их цас": "Heavy snow", "Цасан ширхэг": "Snow grains", "Бороо (түр)": "Showers", "Хүчтэй аадар": "Violent showers", "Цас (түр)": "Snow showers", "Их цас (түр)": "Heavy snow showers", "Аянга цахилгаан": "Thunderstorm", "Аянга, мөндөр": "Thunderstorm with hail", "Да": "Mon", "Мя": "Tue", "Лх": "Wed", "Пү": "Thu", "Ба": "Fri", "Бя": "Sat", "Ня": "Sun", "Өмнөх сар": "Previous month", "Дараагийн сар": "Next month" };
   var ENP = [
     [/^Асуулт (\d+) \/ (\d+)$/, 'Question $1 / $2'],
     [/^Зөв: (\d+)$/, 'Correct: $1'],
