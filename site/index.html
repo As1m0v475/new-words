@@ -275,15 +275,16 @@ body{margin:0}
 .menu .langsw{margin-left:0}
 @media (prefers-reduced-motion:no-preference){.menu{animation:menuin .18s ease-out}@keyframes menuin{from{transform:translateX(100%)}to{transform:none}}}
 .sbox{position:relative;display:block}
-.sbox input[type="search"]{padding-right:52px}
-.hwbtn{position:absolute;top:4px;right:4px;bottom:4px;width:42px;display:grid;place-items:center;border:0;border-radius:8px;background:var(--track);color:var(--accent);cursor:pointer;padding:0}
-.hwbtn[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink)}
-.hwbtn svg{width:20px;height:20px}
 .m small.en{display:block;margin-top:2px;opacity:.7;font-size:.85em}
 .topsearch{display:flex;flex-direction:column;gap:10px}
 .topsearch .sbox input[type="search"]{width:100%;min-height:48px;font-size:1rem}
 .hw{align-items:center}
-.hw .hint{max-width:300px}
+.hw .hint{max-width:320px;text-align:center}
+.hw h2{align-self:stretch}
+.hwq{display:flex;gap:8px;width:min(320px,100%)}
+.hwq input{flex:1;min-width:0;min-height:44px;font:500 1.3rem/1 var(--jp)}
+.hwq .btn{min-height:44px}
+.hwq input::placeholder{font-size:.9rem}
 .hwpad{position:relative;width:min(280px,100%);aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
 .hwpad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
 .hwcands{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;min-height:48px;width:100%}
@@ -309,20 +310,6 @@ body{margin:0}
     <div class="topsearch" role="search">
       <div class="sbox">
         <input id="search" type="search" placeholder="Япон, монгол эсвэл англи үг" aria-label="Хайх" enterkeyhint="search">
-        <button type="button" id="hwBtn" class="hwbtn" aria-expanded="false" aria-controls="hwPanel" aria-label="Ханзыг гараар бичиж хайх" title="Ханзыг гараар бичиж хайх">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-        </button>
-      </div>
-      <div id="hwPanel" class="panel hw" hidden>
-        <p class="hint">Нэг ханзыг доорх нүдэнд бич. Таарсан ханзыг дарвал хайлтад нэмэгдэнэ.</p>
-        <div class="hwpad"><canvas id="hwCanvas" aria-label="Ханз бичих талбай"></canvas></div>
-        <div id="hwCands" class="hwcands" aria-live="polite"></div>
-        <div class="hwbtns">
-          <button type="button" id="hwUndo" class="btn">Буцаах</button>
-          <button type="button" id="hwClear" class="btn">Арилгах</button>
-          <button type="button" id="hwDel" class="btn">Хайлтаас ⌫</button>
-          <button type="button" id="hwClose" class="btn ghost">Хаах</button>
-        </div>
       </div>
     </div>
     <div id="acct" class="panel acct" aria-live="polite"><p class="note">Ачааллаж байна…</p></div>
@@ -402,6 +389,21 @@ body{margin:0}
       <div class="progress">
         <div class="progress-text"><span id="pText"></span><span id="pPct"></span></div>
         <div class="bar" role="progressbar" aria-label="Мэдсэн үгийн хувь" id="pWrap"><i id="pBar"></i></div>
+      </div>
+    </section>
+    <section id="hwPanel" class="panel hw" aria-labelledby="hwTitle">
+      <h2 id="hwTitle">Ханз бичиж хайх</h2>
+      <p class="hint">Ханзаа доорх нүдэнд бич. Таарсан ханзыг дарвал дээрх мөрөнд нэмэгдэнэ, дараа нь «Хайх» дар.</p>
+      <div class="hwq">
+        <input id="hwQ" type="text" lang="ja" readonly placeholder="Бичсэн ханз энд гарна" aria-label="Бичсэн ханз">
+        <button type="button" id="hwGo" class="btn primary">Хайх</button>
+      </div>
+      <div class="hwpad"><canvas id="hwCanvas" aria-label="Ханз бичих талбай"></canvas></div>
+      <div id="hwCands" class="hwcands" aria-live="polite"></div>
+      <div class="hwbtns">
+        <button type="button" id="hwUndo" class="btn">Буцаах</button>
+        <button type="button" id="hwClear" class="btn">Арилгах</button>
+        <button type="button" id="hwDel" class="btn">⌫ Ханз устгах</button>
       </div>
     </section>
   </section>
@@ -1319,8 +1321,8 @@ function startApp(ROWS) {
 
   /* handwriting pad for the word search */
   (function () {
-    var btn = $('#hwBtn'), panel = $('#hwPanel'), cv = $('#hwCanvas'), cands = $('#hwCands'), input = $('#search');
-    if (!btn || !panel || !cv) return;
+    var panel = $('#hwPanel'), cv = $('#hwCanvas'), cands = $('#hwCands'), input = $('#hwQ');
+    if (!panel || !cv) return;
     var ctx = cv.getContext('2d'), strokes = [], cur = null, timer = 0, loading = false;
     function size() {
       var r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
@@ -1371,7 +1373,6 @@ function startApp(ROWS) {
     }
     function pick(c) {
       input.value += c;
-      input.dispatchEvent(new Event('input', { bubbles: true }));
       strokes = []; draw(); msg('');
     }
     function load() {
@@ -1384,19 +1385,21 @@ function startApp(ROWS) {
       s.onerror = function () { loading = false; s.remove(); msg('Ханзны өгөгдөл ачаалагдсангүй.'); };
       document.head.append(s);
     }
-    function toggle(open) {
-      panel.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) { size(); load(); }
-    }
-    btn.addEventListener('click', function () { toggle(panel.hidden); });
-    $('#hwClose').addEventListener('click', function () { toggle(false); btn.focus(); });
+    $('#hwGo').addEventListener('click', function () {
+      var q = input.value.trim(); if (!q) return;
+      var box = $('#search'); box.value = q;
+      box.dispatchEvent(new Event('input', { bubbles: true }));
+      window.scrollTo(0, 0);
+    });
+    cv.addEventListener('pointerdown', load);
     $('#hwUndo').addEventListener('click', function () { strokes.pop(); draw(); schedule(); });
     $('#hwClear').addEventListener('click', function () { strokes = []; draw(); msg(''); });
     $('#hwDel').addEventListener('click', function () {
       var a = Array.from(input.value); a.pop(); input.value = a.join('');
-      input.dispatchEvent(new Event('input', { bubbles: true }));
     });
-    window.addEventListener('resize', function () { if (!panel.hidden) size(); });
+    if (window.ResizeObserver) new ResizeObserver(size).observe(cv);
+    else window.addEventListener('resize', size);
+    size();
   })();
 
   $('#addForm').addEventListener('submit', function (e) {
@@ -2114,9 +2117,9 @@ GRAMMAR = GRAMMAR.concat([
     'Шалгалтын тохиргоо': 'テストの設定', 'Шалгалтын төрөл': 'テストの種類',
     'Энэ жагсаалтад үг үлдсэнгүй': 'この一覧に残りの単語はありません', 'Явцыг арилгах': '進捗をリセット',
     'Япон бичлэг': '日本語の表記', 'Япон үгийн дэвтэр': '日本語単語ノート', 'Япон → Монгол': '日本語 → モンゴル語',
-    'Үгс': '単語', 'Ханзыг гараар бичиж хайх': '手書きで漢字を検索', 'Ханз бичих талбай': '手書き入力欄',
-    'Нэг ханзыг доорх нүдэнд бич. Таарсан ханзыг дарвал хайлтад нэмэгдэнэ.': '下の枠に漢字を1文字書いてください。候補をタップすると検索に追加されます。',
-    'Буцаах': '一画戻す', 'Арилгах': '消す', 'Хайлтаас ⌫': '検索から ⌫', 'Ханзны өгөгдөл ачаалагдсангүй.': '漢字データを読み込めませんでした。',
+    'Үгс': '単語', 'Ханз бичиж хайх': '手書きで漢字を検索', 'Ханз бичих талбай': '手書き入力欄',
+    'Ханзаа доорх нүдэнд бич. Таарсан ханзыг дарвал дээрх мөрөнд нэмэгдэнэ, дараа нь «Хайх» дар.': '下の枠に漢字を書き、候補をタップして追加してから「検索」を押してください。', 'Бичсэн ханз энд гарна': '書いた漢字がここに表示されます',
+    'Буцаах': '一画戻す', 'Арилгах': '消す', '⌫ Ханз устгах': '⌫ 1文字削除', 'Ханзны өгөгдөл ачаалагдсангүй.': '漢字データを読み込めませんでした。',
     'Үгсийн сан': '単語帳', 'Бүгд': 'すべて', 'Өмнөх үг': '前の単語', 'Дараагийн үг': '次の単語', 'Үндсэн 46': '基本46文字',
     'Үсгийг дарвал дуу гарч, бичих дараалал болон холбоотой үгс нээгдэнэ. ぢ, づ нь じ, ず-тэй адил дуудагдана.': '文字をタップすると音声が流れ、書き順と関連単語が開きます。ぢ・づ は じ・ず と同じ発音です。',
     'Холбоотой үгс': '関連単語', 'Дуудлага': '発音', 'Гараар': '手動', 'Автомат': '自動',
@@ -2156,7 +2159,7 @@ GRAMMAR = GRAMMAR.concat([
     [/^«(.+)» нэмэгдлээ\. Ангилал: Миний үгс\.$/, '「$1」を追加しました（マイ単語）。'],
     [/^Утга: (.+)$/, '意味: $1']
   ];
-  var EN = { "Цэс": "Menu", "Бүртгэл": "Account", "Харанхуй горим": "Dark mode", "Үсэг": "Kana", "Хэлний түвшин": "Language level", "Шалгалтын дүн": "Quiz results", "Мэдсэн үг": "Known words", "Шалгалтын дундаж": "Quiz average", "Тохиргоо": "Settings", "‹ Буцах": "‹ Back", "Зочин": "Guest", "Түвшин бүрийн үгсийн хэдэн хувийг мэдсэн гэж тэмдэглэснийг харуулна. 80%-д хүрвэл дараагийн түвшин рүү шилжинэ.": "Shows what share of each level's words you have marked as known. Reach 80% to move up to the next level.", "Одоохондоо шалгалт өгөөгүй байна.": "You haven't taken a quiz yet.", "Шалгалт өгөх": "Take a quiz", "Бүх түвшин ✓": "All levels ✓", "N5 – N1 бүгд": "All of N5 – N1", "Бүх түвшин": "All levels", "Нийтлэг үг": "Common expressions", "Гадаад үг": "Loanwords", "Эрүүл мэнд": "Health", "Ажил": "Work", "Аялал": "Travel", "Цааш үзэх": "Show more", "N5 – N1 түвшний 3000 гаруй үг нэг дор. Түвшин нь ойролцоо тогтоосон.": "Over 3000 words from N5 to N1 in one place. Levels are approximate.", "«Харуулах» нь дарааллыг дахин үзүүлнэ. «Өөрөө бич» дээр хуруугаараа эсвэл хулганаар зураасыг дарааллаар нь зур.": "\"Show\" replays the stroke order. In \"Write it\" draw the strokes in order with your finger or mouse.", "Ёон (бага ゃゅょ)": "Yōon (small ゃゅょ)", "Ангилал": "Category", "Асуултын тоо": "Questions", "Бүлэг": "Group", "Бүх үг": "All words", "Бүх үгийг дахин үзэх": "Review all words again", "Бүх үгээ мэдсэн гэж тэмдэглэлээ. Шалгалт өгч, үнэхээр санаж байгаагаа шалга.": "You marked every word as known. Take a quiz to check you really remember them.", "Дакутэн, хандакутэн": "Dakuten & handakuten", "Дараах": "Next", "Дахин үзнэ": "Again", "Дээрх бүлгээр шалгуулах": "Quiz on this group", "Дүрэм": "Grammar", "Кана": "Kana", "Картыг дарж утгыг нь хар. «Дахин үзнэ» гэсэн үг дараа нь дахин гарна. Картын хоёр талын сумаар өмнөх, дараагийн үг рүү шилжинэ.": "Tap the card to see the meaning. Words marked \"Again\" come back later. Use the arrows on either side to move between words.", "Катакана (カタカナ)": "Katakana (カタカナ)", "Монгол утга": "Meaning", "Монгол → Япон": "English → Japanese", "Мэдсэн": "Known", "Мэдсэн гэж тэмдэглэсэн": "Marked as known", "Мэдэхгүй үгс": "Unknown words", "Нэмэх": "Add", "Өнөөдрийн үг": "Word of the day", "Өөр үг": "Another word", "Нүүр": "Home", "Романж → үсэг": "Romaji → kana", "Сонсох": "Listen", "Түвшин": "Level", "Төрөл": "Type", "Уншилт (кана), заавал биш": "Reading (kana), optional", "Уншилт → ханз": "Reading → kanji", "Хаах": "Close", "Хайх": "Search", "Хамрах үг": "Words", "Ханз бичих дараалал": "Kanji stroke order", "Ханз → уншилт": "Kanji → reading", "Ханзны давхар шалгалт": "Mixed kanji quiz", "Харуулах": "Show", "Хирагана (ひらがな)": "Hiragana (ひらがな)", "Холимог": "Mixed", "Цээжлэх": "Study", "Шалгалт": "Quiz", "Шалгалт эхлүүлэх": "Start quiz", "Шалгалтын тохиргоо": "Quiz settings", "Шалгалтын төрөл": "Quiz type", "Энэ жагсаалтад үг үлдсэнгүй": "No words left in this list", "Явцыг арилгах": "Reset progress", "Япон бичлэг": "Japanese", "Япон үгийн дэвтэр": "Japanese Word Notebook", "Япон → Монгол": "Japanese → English", "Үгс": "Words", "Ханзыг гараар бичиж хайх": "Search kanji by handwriting", "Ханз бичих талбай": "Handwriting area", "Нэг ханзыг доорх нүдэнд бич. Таарсан ханзыг дарвал хайлтад нэмэгдэнэ.": "Write one kanji in the box below. Tap a match to add it to the search.", "Буцаах": "Undo", "Арилгах": "Clear", "Хайлтаас ⌫": "⌫ from search", "Ханзны өгөгдөл ачаалагдсангүй.": "Kanji data failed to load.", "Үгсийн сан": "Word list", "Бүгд": "All", "Өмнөх үг": "Previous word", "Дараагийн үг": "Next word", "Үндсэн 46": "Basic 46", "Үсгийг дарвал дуу гарч, бичих дараалал болон холбоотой үгс нээгдэнэ. ぢ, づ нь じ, ず-тэй адил дуудагдана.": "Tap a character to hear it and see its stroke order and related words. ぢ and づ sound the same as じ and ず.", "Холбоотой үгс": "Related words", "Дуудлага": "Audio", "Гараар": "Manual", "Автомат": "Auto", "Үсгийн шалгалт": "Kana quiz", "Үсэг → романж": "Kana → romaji", "Өөрийн үг нэмэх": "Add your own word", "Картын чиглэл": "Card direction", "Дарж япон хэлээр нь хар": "Tap to see the Japanese", "Дүрэм, утга, жишээ": "Grammar, meaning, example", "Мэдсэн үгийн хувь": "Share of known words", "Хэсэг": "Section", "Япон, монгол эсвэл англи үг": "Japanese, Mongolian or English", "Хэл": "Language", "Jisho дээр харах": "View on Jisho", "Алдаагүй. Маш сайн!": "No mistakes. Excellent!", "Алдсан үгс": "Missed words", "Алдсан үгсээ цээжлэх": "Study missed words", "Алдсан үсгүүд": "Missed characters", "Аль үсэг вэ?": "Which character?", "Ачаалж байна…": "Loading…", "Буруу": "Wrong", "Буруу, дахин оролд": "Wrong, try again", "Бүх ангилал": "All categories", "Дарж утгыг нь хар": "Tap to see the meaning", "Дахиад нэг удаа давтаад шалгая.": "Review once more and try again.", "Дүн харах": "See results", "Зураасны өгөгдөл ачаалагдсангүй.": "Stroke data failed to load.", "Зураасыг дарааллаар нь зур": "Draw the strokes in order", "Зөв!": "Correct!", "Зөв, дууслаа!": "Correct, done!", "Маш сайн байна!": "Great job!", "Миний үгс": "My words", "Мэдсэн тэмдэглэгээг бүгдийг арилгана. Баталгаажуулах бол дахин дар": "This clears every \"known\" mark. Tap again to confirm", "Мэдсэн ✓": "Known ✓", "Мэдсэн?": "Known?", "Романжийг сонго": "Choose the romaji", "Сайн байна. Алдсан үгсээ давтъя.": "Good. Let's review the missed words.", "Сонгосон нөхцөлд тохирох үг алга. «Бүх үг»-ийг сонгоно уу, эсвэл Цээжлэх хэсэгт үгээ тэмдэглэнэ үү.": "No words match these settings. Choose \"All words\", or mark words in Study.", "Тохирох дүрэм олдсонгүй.": "No matching grammar.", "Тохирох үг олдсонгүй.": "No matching words.", "Устгах": "Delete", "Утгыг нь сонго": "Choose the meaning", "Ханз бичих": "Stroke order", "Ханзны уншилтыг сонго": "Choose the kanji reading", "Хүснэгт рүү буцах": "Back to the chart", "Шинэ шалгалт": "New quiz", "Энэ уншилтад аль ханз таарах вэ?": "Which kanji matches this reading?", "Япон бичлэг болон монгол утгыг бөглөнө үү.": "Fill in the Japanese and the Mongolian meaning.", "Япон хэлээр аль нь вэ?": "Which is it in Japanese?", "катакана": "katakana", "хирагана": "hiragana", "Үсгийн шалгалтын дүн": "Kana quiz results", "Өөрөө бич": "Write it", "Мэндчилгээ": "Greetings", "Хүмүүс": "People", "Хоол хүнс": "Food", "Газар, эд зүйл": "Places & things", "Цаг хугацаа": "Time", "Үйл үг": "Verbs", "Тэмдэг нэр": "Adjectives", "Нэр үг": "Nouns", "Улаанбаатар": "Ulaanbaatar", "Таны байршил": "Your location", "Өнөөдөр": "Today", "Цаг агаарыг ачаалж чадсангүй.": "Couldn't load the weather.", "Байршил тогтоож байна…": "Finding your location…", "Байршил авах зөвшөөрөл олдсонгүй.": "Location permission was denied.", "Цэлмэг": "Clear", "Ихэвчлэн цэлмэг": "Mostly clear", "Багавтар үүлтэй": "Partly cloudy", "Үүлэрхэг": "Overcast", "Манантай": "Fog", "Хярууны манан": "Freezing fog", "Шиврээ бороо": "Drizzle", "Хүйтэн шиврээ": "Freezing drizzle", "Бага зэргийн бороо": "Light rain", "Бороо": "Rain", "Аадар бороо": "Heavy rain", "Хүйтэн бороо": "Freezing rain", "Бага зэргийн цас": "Light snow", "Цас": "Snow", "Их цас": "Heavy snow", "Цасан ширхэг": "Snow grains", "Бороо (түр)": "Showers", "Хүчтэй аадар": "Violent showers", "Цас (түр)": "Snow showers", "Их цас (түр)": "Heavy snow showers", "Аянга цахилгаан": "Thunderstorm", "Аянга, мөндөр": "Thunderstorm with hail", "Да": "Mon", "Мя": "Tue", "Лх": "Wed", "Пү": "Thu", "Ба": "Fri", "Бя": "Sat", "Ня": "Sun", "Өмнөх сар": "Previous month", "Дараагийн сар": "Next month" };
+  var EN = { "Цэс": "Menu", "Бүртгэл": "Account", "Харанхуй горим": "Dark mode", "Үсэг": "Kana", "Хэлний түвшин": "Language level", "Шалгалтын дүн": "Quiz results", "Мэдсэн үг": "Known words", "Шалгалтын дундаж": "Quiz average", "Тохиргоо": "Settings", "‹ Буцах": "‹ Back", "Зочин": "Guest", "Түвшин бүрийн үгсийн хэдэн хувийг мэдсэн гэж тэмдэглэснийг харуулна. 80%-д хүрвэл дараагийн түвшин рүү шилжинэ.": "Shows what share of each level's words you have marked as known. Reach 80% to move up to the next level.", "Одоохондоо шалгалт өгөөгүй байна.": "You haven't taken a quiz yet.", "Шалгалт өгөх": "Take a quiz", "Бүх түвшин ✓": "All levels ✓", "N5 – N1 бүгд": "All of N5 – N1", "Бүх түвшин": "All levels", "Нийтлэг үг": "Common expressions", "Гадаад үг": "Loanwords", "Эрүүл мэнд": "Health", "Ажил": "Work", "Аялал": "Travel", "Цааш үзэх": "Show more", "N5 – N1 түвшний 3000 гаруй үг нэг дор. Түвшин нь ойролцоо тогтоосон.": "Over 3000 words from N5 to N1 in one place. Levels are approximate.", "«Харуулах» нь дарааллыг дахин үзүүлнэ. «Өөрөө бич» дээр хуруугаараа эсвэл хулганаар зураасыг дарааллаар нь зур.": "\"Show\" replays the stroke order. In \"Write it\" draw the strokes in order with your finger or mouse.", "Ёон (бага ゃゅょ)": "Yōon (small ゃゅょ)", "Ангилал": "Category", "Асуултын тоо": "Questions", "Бүлэг": "Group", "Бүх үг": "All words", "Бүх үгийг дахин үзэх": "Review all words again", "Бүх үгээ мэдсэн гэж тэмдэглэлээ. Шалгалт өгч, үнэхээр санаж байгаагаа шалга.": "You marked every word as known. Take a quiz to check you really remember them.", "Дакутэн, хандакутэн": "Dakuten & handakuten", "Дараах": "Next", "Дахин үзнэ": "Again", "Дээрх бүлгээр шалгуулах": "Quiz on this group", "Дүрэм": "Grammar", "Кана": "Kana", "Картыг дарж утгыг нь хар. «Дахин үзнэ» гэсэн үг дараа нь дахин гарна. Картын хоёр талын сумаар өмнөх, дараагийн үг рүү шилжинэ.": "Tap the card to see the meaning. Words marked \"Again\" come back later. Use the arrows on either side to move between words.", "Катакана (カタカナ)": "Katakana (カタカナ)", "Монгол утга": "Meaning", "Монгол → Япон": "English → Japanese", "Мэдсэн": "Known", "Мэдсэн гэж тэмдэглэсэн": "Marked as known", "Мэдэхгүй үгс": "Unknown words", "Нэмэх": "Add", "Өнөөдрийн үг": "Word of the day", "Өөр үг": "Another word", "Нүүр": "Home", "Романж → үсэг": "Romaji → kana", "Сонсох": "Listen", "Түвшин": "Level", "Төрөл": "Type", "Уншилт (кана), заавал биш": "Reading (kana), optional", "Уншилт → ханз": "Reading → kanji", "Хаах": "Close", "Хайх": "Search", "Хамрах үг": "Words", "Ханз бичих дараалал": "Kanji stroke order", "Ханз → уншилт": "Kanji → reading", "Ханзны давхар шалгалт": "Mixed kanji quiz", "Харуулах": "Show", "Хирагана (ひらがな)": "Hiragana (ひらがな)", "Холимог": "Mixed", "Цээжлэх": "Study", "Шалгалт": "Quiz", "Шалгалт эхлүүлэх": "Start quiz", "Шалгалтын тохиргоо": "Quiz settings", "Шалгалтын төрөл": "Quiz type", "Энэ жагсаалтад үг үлдсэнгүй": "No words left in this list", "Явцыг арилгах": "Reset progress", "Япон бичлэг": "Japanese", "Япон үгийн дэвтэр": "Japanese Word Notebook", "Япон → Монгол": "Japanese → English", "Үгс": "Words", "Ханз бичиж хайх": "Search kanji by handwriting", "Ханз бичих талбай": "Handwriting area", "Ханзаа доорх нүдэнд бич. Таарсан ханзыг дарвал дээрх мөрөнд нэмэгдэнэ, дараа нь «Хайх» дар.": "Write a kanji in the box below, tap a match to add it, then press Search.", "Бичсэн ханз энд гарна": "Kanji you write appear here", "Буцаах": "Undo", "Арилгах": "Clear", "⌫ Ханз устгах": "⌫ Delete kanji", "Ханзны өгөгдөл ачаалагдсангүй.": "Kanji data failed to load.", "Үгсийн сан": "Word list", "Бүгд": "All", "Өмнөх үг": "Previous word", "Дараагийн үг": "Next word", "Үндсэн 46": "Basic 46", "Үсгийг дарвал дуу гарч, бичих дараалал болон холбоотой үгс нээгдэнэ. ぢ, づ нь じ, ず-тэй адил дуудагдана.": "Tap a character to hear it and see its stroke order and related words. ぢ and づ sound the same as じ and ず.", "Холбоотой үгс": "Related words", "Дуудлага": "Audio", "Гараар": "Manual", "Автомат": "Auto", "Үсгийн шалгалт": "Kana quiz", "Үсэг → романж": "Kana → romaji", "Өөрийн үг нэмэх": "Add your own word", "Картын чиглэл": "Card direction", "Дарж япон хэлээр нь хар": "Tap to see the Japanese", "Дүрэм, утга, жишээ": "Grammar, meaning, example", "Мэдсэн үгийн хувь": "Share of known words", "Хэсэг": "Section", "Япон, монгол эсвэл англи үг": "Japanese, Mongolian or English", "Хэл": "Language", "Jisho дээр харах": "View on Jisho", "Алдаагүй. Маш сайн!": "No mistakes. Excellent!", "Алдсан үгс": "Missed words", "Алдсан үгсээ цээжлэх": "Study missed words", "Алдсан үсгүүд": "Missed characters", "Аль үсэг вэ?": "Which character?", "Ачаалж байна…": "Loading…", "Буруу": "Wrong", "Буруу, дахин оролд": "Wrong, try again", "Бүх ангилал": "All categories", "Дарж утгыг нь хар": "Tap to see the meaning", "Дахиад нэг удаа давтаад шалгая.": "Review once more and try again.", "Дүн харах": "See results", "Зураасны өгөгдөл ачаалагдсангүй.": "Stroke data failed to load.", "Зураасыг дарааллаар нь зур": "Draw the strokes in order", "Зөв!": "Correct!", "Зөв, дууслаа!": "Correct, done!", "Маш сайн байна!": "Great job!", "Миний үгс": "My words", "Мэдсэн тэмдэглэгээг бүгдийг арилгана. Баталгаажуулах бол дахин дар": "This clears every \"known\" mark. Tap again to confirm", "Мэдсэн ✓": "Known ✓", "Мэдсэн?": "Known?", "Романжийг сонго": "Choose the romaji", "Сайн байна. Алдсан үгсээ давтъя.": "Good. Let's review the missed words.", "Сонгосон нөхцөлд тохирох үг алга. «Бүх үг»-ийг сонгоно уу, эсвэл Цээжлэх хэсэгт үгээ тэмдэглэнэ үү.": "No words match these settings. Choose \"All words\", or mark words in Study.", "Тохирох дүрэм олдсонгүй.": "No matching grammar.", "Тохирох үг олдсонгүй.": "No matching words.", "Устгах": "Delete", "Утгыг нь сонго": "Choose the meaning", "Ханз бичих": "Stroke order", "Ханзны уншилтыг сонго": "Choose the kanji reading", "Хүснэгт рүү буцах": "Back to the chart", "Шинэ шалгалт": "New quiz", "Энэ уншилтад аль ханз таарах вэ?": "Which kanji matches this reading?", "Япон бичлэг болон монгол утгыг бөглөнө үү.": "Fill in the Japanese and the Mongolian meaning.", "Япон хэлээр аль нь вэ?": "Which is it in Japanese?", "катакана": "katakana", "хирагана": "hiragana", "Үсгийн шалгалтын дүн": "Kana quiz results", "Өөрөө бич": "Write it", "Мэндчилгээ": "Greetings", "Хүмүүс": "People", "Хоол хүнс": "Food", "Газар, эд зүйл": "Places & things", "Цаг хугацаа": "Time", "Үйл үг": "Verbs", "Тэмдэг нэр": "Adjectives", "Нэр үг": "Nouns", "Улаанбаатар": "Ulaanbaatar", "Таны байршил": "Your location", "Өнөөдөр": "Today", "Цаг агаарыг ачаалж чадсангүй.": "Couldn't load the weather.", "Байршил тогтоож байна…": "Finding your location…", "Байршил авах зөвшөөрөл олдсонгүй.": "Location permission was denied.", "Цэлмэг": "Clear", "Ихэвчлэн цэлмэг": "Mostly clear", "Багавтар үүлтэй": "Partly cloudy", "Үүлэрхэг": "Overcast", "Манантай": "Fog", "Хярууны манан": "Freezing fog", "Шиврээ бороо": "Drizzle", "Хүйтэн шиврээ": "Freezing drizzle", "Бага зэргийн бороо": "Light rain", "Бороо": "Rain", "Аадар бороо": "Heavy rain", "Хүйтэн бороо": "Freezing rain", "Бага зэргийн цас": "Light snow", "Цас": "Snow", "Их цас": "Heavy snow", "Цасан ширхэг": "Snow grains", "Бороо (түр)": "Showers", "Хүчтэй аадар": "Violent showers", "Цас (түр)": "Snow showers", "Их цас (түр)": "Heavy snow showers", "Аянга цахилгаан": "Thunderstorm", "Аянга, мөндөр": "Thunderstorm with hail", "Да": "Mon", "Мя": "Tue", "Лх": "Wed", "Пү": "Thu", "Ба": "Fri", "Бя": "Sat", "Ня": "Sun", "Өмнөх сар": "Previous month", "Дараагийн сар": "Next month" };
   var ENP = [
     [/^Асуулт (\d+) \/ (\d+)$/, 'Question $1 / $2'],
     [/^Зөв: (\d+)$/, 'Correct: $1'],
