@@ -55,7 +55,8 @@ h1{font:700 1.35rem/1.2 var(--jp);margin:0;text-wrap:balance}
 .sub{margin:2px 0 0;color:var(--muted);font-size:.85rem}
 .progress{display:flex;flex-direction:column;gap:6px}
 .today{position:relative;overflow:hidden;border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;background:linear-gradient(150deg,color-mix(in srgb,var(--seal) 22%,var(--surface)),var(--surface) 60%);border:1px solid var(--line)}
-.today::after{content:"今日";position:absolute;right:-6px;bottom:-22px;font:700 6.5rem/1 var(--jp);color:var(--fg);opacity:.05;pointer-events:none}
+.td-pic{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(8rem,38vw,11rem);line-height:1;opacity:.2;pointer-events:none;user-select:none;z-index:0;filter:saturate(1.1)}
+.today>:not(.td-pic){position:relative;z-index:1}
 .td-head{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:.85rem;color:var(--muted)}
 .td-t{font-weight:600}
 .td-lvl{padding:2px 9px;border-radius:999px;background:var(--seal);color:#fff;font-weight:700;font-size:.75rem}
@@ -398,6 +399,7 @@ body{margin:0}
 
   <section id="view-home" class="home" aria-label="Нүүр">
     <section class="today" aria-labelledby="tdTitle">
+      <span class="td-pic" id="tdPic" aria-hidden="true"></span>
       <div class="td-head"><span id="tdTitle" class="td-t">Өнөөдрийн үг</span><span class="td-lvl" id="tdLvl"></span></div>
       <button type="button" class="td-word" id="tdWord" lang="ja" aria-label="Сонсох"></button>
       <div class="td-kana" id="tdKana" lang="ja"></div>
@@ -831,7 +833,7 @@ function startApp(ROWS) {
     $('#tdMn').textContent = w.mn;
     $('#tdLvl').textContent = w.level || '';
     $('#tdWord').dataset.say = w.kana || w.jp;
-    $('#wpPic').textContent = wordPic(w);
+    $('#tdPic').textContent = $('#wpPic').textContent = wordPic(w);
     $('#wpPic').setAttribute('aria-label', w.mn);
     $('#wpWord').textContent = w.jp;
     $('#wpMn').textContent = w.mn;
