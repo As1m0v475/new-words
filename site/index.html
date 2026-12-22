@@ -2487,7 +2487,7 @@ GRAMMAR = GRAMMAR.concat([
   });
 
   /* ---------- word game: levels 1-200 fill in the missing kana, 201+ spell the word from its meaning and picture ---------- */
-  var G_FILL = 200, G_LIVES = 3, G_PAGE = 50;
+  var G_FILL = 200, G_LIVES = 3, G_PAGE = 50, G_PER = 5, G_CORE = 3176, gRound2 = 0;
   var G_HIRA = 'あいうえおかがきぎくぐけげこごさざしじすずせぜそぞただちぢつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもやゆよらりるれろわをんゃゅょっ';
   var G_KATA = Array.from(G_HIRA).map(function (c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); }).join('') + 'ー';
   var gLevels = null, gs = null, gMapPage = 0, gTimer = null;
@@ -2496,15 +2496,26 @@ GRAMMAR = GRAMMAR.concat([
   function gBuild() {
     if (gLevels) return gLevels;
     var rank = { N5: 0, N4: 1, N3: 2, N2: 3, N1: 4 };
-    var list = BASE.filter(function (w) { return /^[ぁ-ゖァ-ヺー]+$/.test(w.kana); }).map(function (w) {
-      return { w: w, k: (rank[w.level] != null ? rank[w.level] : 5) * 100 + Math.min(Array.from(w.kana).length, 8), h: gHash(w.id) };
-    }).sort(function (a, b) { return a.k - b.k || a.h - b.h; }).map(function (p) { return p.w; });
-    gLevels = [];
-    for (var i = 0; i < list.length;) {
-      var n = gLevels.length < 100 ? 2 : 3;
-      if (list.length - (i + n) === 1) n++;
-      gLevels.push(list.slice(i, i + n)); i += n;
+    var ok = BASE.filter(function (w) { return /^[ぁ-ゖァ-ヺー]+$/.test(w.kana); });
+    function num(w) { return +String(w.id).slice(1); }
+    /* the original 3176 words keep their order; words added later only append levels at the end, in id order */
+    var core = ok.filter(function (w) { return num(w) < G_CORE; }), more = ok.filter(function (w) { return num(w) >= G_CORE; }).sort(function (a, b) { return num(a) - num(b); });
+    function order(arr, salt, byLen) {
+      return arr.map(function (w) {
+        return { w: w, k: (rank[w.level] != null ? rank[w.level] : 5) * 100 + (byLen ? Math.min(Array.from(w.kana).length, 8) : 0), h: gHash(salt + w.id) };
+      }).sort(function (a, b) { return a.k - b.k || a.h - b.h; }).map(function (p) { return p.w; });
     }
+    gLevels = []; gRound2 = 0;
+    function chunk(list) {
+      for (var i = 0; i < list.length;) {
+        var n = G_PER; if (list.length - (i + n) < 2) n = list.length - i;
+        gLevels.push(list.slice(i, i + n)); i += n;
+      }
+    }
+    chunk(order(core, '', true));          /* round 1: easy to hard */
+    gRound2 = gLevels.length;
+    chunk(order(core, 'r2', false));       /* round 2: the same words again, mixed, spelled from the meaning */
+    chunk(more);
     return gLevels;
   }
   function gGame() {
@@ -2534,7 +2545,7 @@ GRAMMAR = GRAMMAR.concat([
     var given = {}; idx.slice(0, giveN).forEach(function (i) { given[i] = true; });
     gs.slots = chars.map(function (c, i) { return { ch: c, given: !!given[i], val: null }; });
     var need = gs.slots.filter(function (s) { return !s.given; }).map(function (s) { return s.ch; });
-    var extra = gs.lvl <= 50 ? 2 : gs.lvl <= G_FILL ? 3 : gs.lvl <= 500 ? 4 : 5;
+    var extra = gs.lvl <= 50 ? 2 : gs.lvl <= G_FILL ? 3 : gs.lvl <= 500 ? 4 : gs.lvl <= gRound2 ? 5 : 6;
     extra = Math.max(0, Math.min(extra, 14 - need.length));
     var pool = gScript(need[0] || chars[0]), tiles = need.slice(), tries = 0;
     while (extra > 0 && tries++ < 200) {
