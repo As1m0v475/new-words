@@ -1,13 +1,14 @@
 # Kotoba MN
 
-Монголчуудад зориулсан япон үг цээжлэх сайт: JLPT N5–N2 үгс, карт, шалгалт, кана, ханз, дүрэм.
+Монголчуудад зориулсан япон үг цээжлэх сайт: 15 000 гаруй үг (JLPT N5–N1 ба N1+), карт, шалгалт, кана, ханз, дүрэм.
 Сайт: https://kotobamn.com
 
 ## Бүтэц
 
 ```
 site/            Нийтлэгдэх сайт (GitHub Pages зөвхөн энэ хавтсыг нийтэлнэ)
-  index.html     Үндсэн хуудас (үнэгүй хувилбар, 3176 үг бүгд нээлттэй)
+  index.html     Үндсэн хуудас (үнэгүй хувилбар, анхны 3176 үг дотор нь)
+  words-more.js  Нэмэлт 12 544 үг (id 3176-аас). Шинэ үгийг зөвхөн төгсгөлд нь нэмнэ; нэмсний дараа index.html доторх `words-more.js?v=...` дугаарыг солино
   kanji-hw.js    Ханз бичих дасгалын өгөгдөл
   robots.txt
   sitemap.xml
@@ -33,3 +34,7 @@ docs/
 **Төлбөртэй хувилбар:** 
 Төлбөртэй болгох үед `tolbortei/index.html`-ийг `site/index.html` болгож солино. Түүн дотор `SUPABASE_URL` гэж хайгаад 4 мөрийг бөглөнө: Project URL, Publishable key, үнэ, данс.
 Publishable (anon) түлхүүр нийтэд харагдах нь зүгээр. `service_role` / `secret` түлхүүрийг хэзээ ч энд бүү хий.
+
+## Үгсийн эх сурвалж
+
+`site/words-more.js`-ийн япон үг, уншлага, англи утга нь [JMdict/EDICT](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project) толиос авсан бөгөөд [EDRDG](https://www.edrdg.org/edrdg/licence.html)-ийн өмч, CC BY-SA 4.0 лицензтэй. JLPT түвшин: [open-anki-jlpt-decks](https://github.com/jamsinclair/open-anki-jlpt-decks) (MIT). Монгол орчуулга, сэдвийн ангилал нь энэ төслийнх. `N1+` = JLPT-ийн жагсаалтад ороогүй үг.
