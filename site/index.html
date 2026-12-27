@@ -371,6 +371,7 @@ body{margin:0}
 .xlinks small{display:block;color:var(--muted)}
 .xsec{display:flex;flex-direction:column;gap:2px;margin-top:12px;padding-left:12px;border-left:3px solid var(--accent)}
 .xsec b{font:700 1.1rem/1.3 var(--jp)}
+.xsec b:not([lang]){font-family:var(--sans)}
 .xsec span{color:var(--muted);font-size:.88rem}
 .xpass{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;font:500 1.06rem/2.1 var(--jp);white-space:pre-line;overflow-wrap:anywhere}
 .xroot ruby{ruby-position:over}
@@ -1109,7 +1110,7 @@ function startApp(ROWS) {
     if (examLoading) return;
     examLoading = true;
     var root = $('#examRoot'), s = document.createElement('script');
-    s.src = 'exams.js?v=e5e0a574';
+    s.src = 'exams.js?v=5b8a04a9';
     s.onload = function () {
       examLoading = false;
       exam = window.kotobaExam({ el: el, store: store, save: save, shuffle: shuffle, root: root, quiet: function () { stopAudio(); if (canSpeak) { try { speechSynthesis.cancel(); } catch (e) {} } } });
@@ -2497,17 +2498,17 @@ GRAMMAR = GRAMMAR.concat([
   JAP.push([/^(\d+) сэдэв, (\d+) үг$/, '$1テーマ・$2語']);
   ENP.push([/^(\d+) сэдэв, (\d+) үг$/, '$1 topics, $2 words']);
   [['Шалгалт', '模試', 'Exams'], ['Шинэ үгийн шалгалт', '単語テスト', 'Vocabulary quiz'], ['Эхлэх', '始める', 'Start'], ['N5–N1 · бичгийн ба сонсголын шалгалт', 'N5〜N1・筆記と聴解', 'N5–N1 · written and listening'],
-   ['Бичгийн шалгалт', '筆記試験', 'Written exam'], ['Сонсголын шалгалт', '聴解試験', 'Listening exam'], ['JLPT, NAT-TEST-ийн загвараар бэлтгэсэн.', 'JLPT・NAT-TEST形式です。', 'In the style of the JLPT and NAT-TEST.'],
+   ['Бичгийн шалгалт', '筆記試験', 'Written exam'], ['Сонсголын шалгалт', '聴解試験', 'Listening exam'], 
    ['Үг, ханз, дүрэм, унших гэсэн хэсэгтэй. Бүх асуултад хариулаад илгээхэд оноо, зөв хариулт, тайлбар гарна.', '文字・語彙、文法、読解。答えて送信すると、点数・正解・解説が出ます。', 'Vocabulary, kanji, grammar and reading. Submit your answers to see your score, the right answers and explanations.'],
    ['Асуулт бүрийн «Сонсох» товчийг дарж сонсоод хариулна. Жинхэнэ шалгалтад нэг л удаа сонсдог.', '問題ごとに「発音」ボタンを押して聞き、答えを選びます。本番では一回だけ聞けます。', 'Press the play button on each question, listen, then answer. In the real exam you hear it only once.'],
-   ['Интернэт дэх бусад шалгалт', 'ほかのオンライン模試', 'Other exams online'], ['‹ Бүх түвшин', '‹ レベル一覧', '‹ All levels'], ['Бүх түвшин харах', 'レベル一覧', 'All levels'], ['Дахин өгөх', 'もう一度受ける', 'Take it again'], ['Илгээх', '送信', 'Submit'], ['Зогсоох', '停止', 'Pause'],
+   ['Интернэт дэх бусад шалгалт', 'ほかのオンライン模試', 'Other exams online'], ['‹ Бүх түвшин', '‹ レベル一覧', '‹ All levels'], ['Бусад шалгалт', 'ほかの模試', 'Other exams'], ['Эхлээд түвшнээ сонгоно уу.', 'まずレベルを選んでください。', 'Choose your level first.'], ['Сонгох', '選ぶ', 'Choose'], ['Дахин өгөх', 'もう一度受ける', 'Take it again'], ['Илгээх', '送信', 'Submit'], ['Зогсоох', '停止', 'Pause'],
    ['Зөв хариулт', '正解', 'Correct answer'], ['Хариулаагүй', '未回答', 'Not answered'], ['Ярианы бичвэр, орчуулга', 'スクリプトと訳', 'Transcript and translation'], ['Үг, ханз', '文字・語彙', 'Vocabulary & kanji'], ['Унших', '読解', 'Reading'], ['Зураг сонгох', '絵を選ぶ', 'Choose the picture'], ['Яриа ойлгох', '話を聞く', 'Understand the talk'], ['Хариулт сонгох', '返事を選ぶ', 'Choose the reply'],
    ['Доогуур зурсан үгийн зөв уншлагыг сонго.', '下線の言葉の読み方を選んでください。', 'Choose the correct reading of the underlined word.'], ['Доогуур зурсан үгийг ханзаар яаж бичих вэ?', '下線の言葉は漢字でどう書きますか。', 'How is the underlined word written in kanji?'], ['Хаалтанд тохирох үгийг сонго.', '（　）に入る言葉を選んでください。', 'Choose the word that fits the brackets.'], ['Доогуур зурсан хэсэгтэй утга ойролцоог сонго.', '下線の部分に意味が近いものを選んでください。', 'Choose the option closest in meaning to the underlined part.'], ['Хаалтанд тохирох хэлбэрийг сонго.', '（　）に入る形を選んでください。', 'Choose the form that fits the brackets.'], ['Үгсийг зөв дарааллаар тавихад ★ дээр аль нь орох вэ?', '正しい順番に並べたとき、★に入るものを選んでください。', 'Put the words in order. Which one goes at the ★?'], ['Эхийг уншаад асуултад хариул.', '文章を読んで、質問に答えてください。', 'Read the text and answer the question.'],
    ['Яриаг сонсоод тохирох зургийг сонго. Асуултыг эхэнд, төгсгөлд нь хэлнэ.', '話を聞いて、合う絵を選んでください。質問は最初と最後に流れます。', 'Listen and choose the matching picture. The question is asked before and after.'], ['Яриаг сонсоод зөв хариултыг сонго. Асуултыг зөвхөн сонсоно.', '話を聞いて、答えを選んでください。質問は音声だけです。', 'Listen and choose the answer. The question is audio only.'], ['Асуулт, хариулт хоёулаа зөвхөн сонсогдоно. 1–4-өөс тохирохыг сонго.', '質問も答えも音声だけです。1〜4から選んでください。', 'Both the question and the answers are audio only. Pick 1–4.'],
    ['Сайн байна. Алдсан асуултаа доороос хараарай.', 'いい調子です。間違えた問題を下で確認しましょう。', 'Good. Check the ones you missed below.'], ['Тайлбарыг уншаад дахин оролдоорой.', '解説を読んで、もう一度挑戦しましょう。', 'Read the explanations and try again.']]
     .forEach(function (t) { JA[t[0]] = t[1]; EN[t[0]] = t[2]; });
-  JAP.push([/^(\d+) асуулт · (\d+) оноо · (\d+) минут$/, '$1問・$2点・約$3分'], [/^Шилдэг (\d+)%$/, '最高 $1%'], [/^Хариулсан (\d+) \/ (\d+)$/, '回答済み $1 / $2'], [/^(\d+) оноо$/, '$1点'], [/^(\d+) асуултад хариулаагүй байна\. .*$/, '未回答が$1問あります。このまま送信するなら、もう一度押してください。']);
-  ENP.push([/^(\d+) асуулт · (\d+) оноо · (\d+) минут$/, '$1 questions · $2 points · about $3 min'], [/^Шилдэг (\d+)%$/, 'Best $1%'], [/^Хариулсан (\d+) \/ (\d+)$/, 'Answered $1 / $2'], [/^(\d+) оноо$/, '$1 pts'], [/^(\d+) асуултад хариулаагүй байна\. .*$/, '$1 questions are not answered. Press again to submit anyway.']);
+  JAP.push([/^Бичгийн шалгалт (\d+)$/, '筆記試験 $1'], [/^Сонсголын шалгалт (\d+)$/, '聴解試験 $1'], [/^(\d+) бичгийн · (\d+) сонсголын шалгалт$/, '筆記 $1回・聴解 $2回'], [/^(\d+) \/ (\d+) өгсөн$/, '$1 / $2 済み'], [/^(\d+) асуулт · (\d+) оноо · (\d+) минут$/, '$1問・$2点・約$3分'], [/^Шилдэг (\d+)%$/, '最高 $1%'], [/^Хариулсан (\d+) \/ (\d+)$/, '回答済み $1 / $2'], [/^(\d+) оноо$/, '$1点'], [/^(\d+) асуултад хариулаагүй байна\. .*$/, '未回答が$1問あります。このまま送信するなら、もう一度押してください。']);
+  ENP.push([/^Бичгийн шалгалт (\d+)$/, 'Written exam $1'], [/^Сонсголын шалгалт (\d+)$/, 'Listening exam $1'], [/^(\d+) бичгийн · (\d+) сонсголын шалгалт$/, '$1 written · $2 listening exams'], [/^(\d+) \/ (\d+) өгсөн$/, '$1 / $2 done'], [/^(\d+) асуулт · (\d+) оноо · (\d+) минут$/, '$1 questions · $2 points · about $3 min'], [/^Шилдэг (\d+)%$/, 'Best $1%'], [/^Хариулсан (\d+) \/ (\d+)$/, 'Answered $1 / $2'], [/^(\d+) оноо$/, '$1 pts'], [/^(\d+) асуултад хариулаагүй байна\. .*$/, '$1 questions are not answered. Press again to submit anyway.']);
   var LANG = 'mn', busy = false, rec = new WeakMap(), recNodes = [], ATTRS = [];
   function trStr(s) {
     var t = s.trim();
