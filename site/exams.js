@@ -687,7 +687,7 @@ window.KOTOBA_EXAMS = {"v":"e61d8d00","T":{"N5":[{"min":20,"p":["わたしは　
     function total(m, lv, n) { return items(m, lv, n).reduce(function (a, q) { return a + (m === 'write' ? PTS[q[0]] : PTS.l); }, 0); }
     function minutes(m, lv, n) { return m === 'write' ? D.T[lv][n].min : Math.ceil(D.L[lv][n].reduce(function (a, q) { return a + q.d + 8; }, 0) / 60); }
     function row(badge, title, sub, b, fn) {
-      var go = el('button', { type: 'button', class: 'xlv' }, el('span', { class: 'm-badge', text: badge }),
+      var go = el('button', { type: 'button', class: 'xlv' }, el('span', { class: 'm-badge', 'data-lv': badge, text: badge }),
         el('span', { class: 'xlv-b' }, el('b', { text: title }), el('small', { text: sub })), b);
       go.addEventListener('click', function () { fn(); window.scrollTo(0, 0); });
       return go;

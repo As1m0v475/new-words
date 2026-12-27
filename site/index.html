@@ -15,64 +15,72 @@
 <meta name="twitter:description" content="Монголчуудад зориулсан япон хэлний үг цээжлэх сайт: JLPT N5–N1, 15 000 гаруй үг, карт, шалгалт, ханз, дүрэм.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Kotoba MN","alternateName":["kotobamn","Япон үгийн дэвтэр"],"url":"https://kotobamn.com/","inLanguage":"mn"}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Shippori+Mincho:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFCB2E" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14173A" media="(prefers-color-scheme: dark)">
 <script>(function(){try{var t=localStorage.getItem('kotoba-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
-/* Layout: one narrow study column. The flash card is the only large object; everything else stays flat and quiet. */
+/* Look: karuta, the Japanese playing cards. White cards with a thick coloured edge (--e) and a round character badge on a yellow table. */
 :root{
-  --bg:#EEF0F5; --surface:#FFFFFF; --fg:#1A2033; --muted:#5B6479; --line:#D5DAE5; --track:#E1E5EE;
-  --accent:#2F4390; --accent-ink:#FFFFFF; --seal:#C23B2E;
-  --good:#1F7A4D; --good-bg:#E3F3EA; --bad:#B3261E; --bad-bg:#FBE6E4;
-  --jp:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
-  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --bg:#FFCB2E; --surface:#FFFFFF; --fg:#1E2350; --muted:#4A4F7A; --line:#D3D7EA; --track:#ECEEF8;
+  --accent:#2346C7; --accent-ink:#FFFFFF; --seal:#E2342D;
+  --good:#0F7A4B; --good-bg:#E0F4EA; --bad:#C4231C; --bad-bg:#FDE7E5;
+  --k-red:#E2342D; --k-blue:#2346C7; --k-green:#138A56; --k-pink:#D9508F; --k-violet:#6B4BD8; --e:var(--k-red);
+  --jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+  --nav:calc(70px + env(safe-area-inset-bottom,0px));
+  --sans:Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0F1320; --surface:#181D2E; --fg:#E8EBF5; --muted:#9AA3BA; --line:#2A3149; --track:#1F2538;
-    --accent:#8EA2F2; --accent-ink:#0F1320; --seal:#E2574A;
-    --good:#6FD3A0; --good-bg:#14301F; --bad:#FF8A80; --bad-bg:#3A1A1A; color-scheme:dark;
+    --bg:#14173A; --surface:#20254F; --fg:#F4F5FF; --muted:#B3B8DC; --line:#3B4175; --track:#2B3063;
+    --accent:#FFCB2E; --accent-ink:#1E2350; --seal:#E2342D; --k-blue:#4A6BEA;
+    --good:#6FDDA6; --good-bg:#153F3A; --bad:#FF9A92; --bad-bg:#4A2145; color-scheme:dark;
   }
 }
 :root[data-theme="light"]{color-scheme:light}
 :root[data-theme="dark"]{
-  --bg:#0F1320; --surface:#181D2E; --fg:#E8EBF5; --muted:#9AA3BA; --line:#2A3149; --track:#1F2538;
-  --accent:#8EA2F2; --accent-ink:#0F1320; --seal:#E2574A;
-  --good:#6FD3A0; --good-bg:#14301F; --bad:#FF8A80; --bad-bg:#3A1A1A; color-scheme:dark;
+  --bg:#14173A; --surface:#20254F; --fg:#F4F5FF; --muted:#B3B8DC; --line:#3B4175; --track:#2B3063;
+  --accent:#FFCB2E; --accent-ink:#1E2350; --seal:#E2342D; --k-blue:#4A6BEA;
+  --good:#6FDDA6; --good-bg:#153F3A; --bad:#FF9A92; --bad-bg:#4A2145; color-scheme:dark;
 }
 *{box-sizing:border-box}
 body{
   background:var(--bg); color:var(--fg); font:15px/1.5 var(--sans);
-  padding-block:20px 40px;
+  padding-block:18px calc(var(--nav) + 28px);
   padding-left:max(16px,env(safe-area-inset-left,0px));
   padding-right:max(16px,env(safe-area-inset-right,0px));
 }
 .app{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 .app>section{display:flex;flex-direction:column;gap:14px;min-width:0}
-h1{font:700 1.35rem/1.2 var(--jp);margin:0;text-wrap:balance}
+h1{font:700 1.3rem/1.2 var(--sans);margin:0;text-wrap:balance}
 .brand{display:flex;align-items:center;gap:12px}
-.seal{flex:none;width:44px;height:44px;border-radius:6px;background:var(--seal);color:#fff;display:grid;place-items:center;font:700 1.6rem/1 var(--jp);transform:rotate(-3deg)}
+.seal{flex:none;width:42px;height:42px;border-radius:50%;background:var(--seal);color:#fff;display:grid;place-items:center;font:900 1.5rem/1 var(--jp)}
 .sub{margin:2px 0 0;color:var(--muted);font-size:.85rem}
 .progress{display:flex;flex-direction:column;gap:6px}
-.today{position:relative;overflow:hidden;border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;background:linear-gradient(150deg,color-mix(in srgb,var(--seal) 22%,var(--surface)),var(--surface) 60%);border:1px solid var(--line)}
-.td-pic{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(8rem,38vw,11rem);line-height:1;opacity:.38;pointer-events:none;user-select:none;z-index:0;filter:saturate(1.1)}
-.today>:not(.td-pic){position:relative;z-index:1}
-.td-head{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:.85rem;color:var(--muted)}
-.td-t{font-weight:600}
-.td-lvl{padding:2px 9px;border-radius:999px;background:var(--seal);color:#fff;font-weight:700;font-size:.75rem}
+.deck{position:relative;margin:18px 26px 14px;--e:var(--k-red)}
+.deck::before,.deck::after,.cardwrap::before{content:"";position:absolute;inset:0;border:11px solid var(--k-green);border-radius:22px;background:var(--surface);transform:rotate(5deg) translate(8px,2px)}
+.deck::after{border-color:var(--k-blue);transform:rotate(-4deg) translate(-7px,2px)}
+.today{position:relative;z-index:1;border:11px solid var(--e);border-radius:22px;padding:12px 12px 16px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;background:var(--surface);min-height:292px}
+.td-pic{font-size:3.5rem;line-height:1.15;user-select:none}
+.td-head{display:flex;justify-content:space-between;align-items:flex-start;width:100%;min-height:46px;margin-bottom:-22px;font-size:.85rem;color:var(--muted)}
+.td-t{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-weight:600;text-align:left}
+.td-lvl{padding:2px 9px;border-radius:999px;background:var(--e);color:#fff;font-weight:700;font-size:.75rem}
+.kci{flex:none;width:46px;height:46px;border-radius:50%;background:var(--e);color:#fff;display:grid;place-items:center;font:900 1.65rem/1 var(--jp)}
+[data-lv="N5"]{--e:var(--k-red)}[data-lv="N4"]{--e:var(--k-blue)}[data-lv="N3"]{--e:var(--k-green)}[data-lv="N2"]{--e:var(--k-pink)}[data-lv="N1"],[data-lv="N1+"]{--e:var(--k-violet)}
 .td-lvl:empty{display:none}
-.td-word{background:none;border:0;color:var(--fg);font:700 clamp(2.6rem,13vw,3.6rem)/1.15 var(--jp);padding:6px 8px 0;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
-.td-kana{color:var(--muted);font-size:1rem;min-height:1.4em}
+.td-word{background:none;border:0;color:var(--fg);font:900 clamp(1.7rem,calc(min(68vw,290px)/var(--n,2)),3.7rem)/1.2 var(--jp);padding:2px 4px 0;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.td-kana{color:var(--muted);font:500 1rem/1.4 var(--jp);min-height:1.4em}
 .td-mn{font-size:1.05rem;font-weight:600;overflow-wrap:anywhere}
-.td-btns{display:flex;gap:8px;margin:10px 0 12px}
+.td-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:auto 0 0;padding-top:10px}
 .td-btns .btn{min-height:40px;padding:6px 16px;font-size:.88rem}
-.today .progress{width:100%;text-align:start}
 .progress-text{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .bar{height:6px;background:var(--track);border-radius:3px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:3px}
-.tabs{display:grid;grid-template-columns:40px repeat(5,minmax(0,1fr));gap:4px;padding:4px;background:var(--track);border-radius:12px}
-.tab{border:0;background:transparent;color:var(--muted);font:500 .84rem var(--sans);padding:10px 2px;border-radius:9px;cursor:pointer;min-height:44px}
-.tab[aria-selected="true"]{background:var(--surface);color:var(--accent);font-weight:600}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;max-width:560px;margin:0 auto;height:var(--nav);padding:6px 6px env(safe-area-inset-bottom,0px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--surface);border-radius:22px 22px 0 0}
+.tabs svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab{border:0;background:transparent;color:var(--muted);font:500 .74rem/1.15 var(--sans);padding:4px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0}
+.tab[aria-current="page"]{color:var(--accent);font-weight:700}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .field{display:flex;flex-direction:column;gap:4px;min-width:0}
 .field span{font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
@@ -80,24 +88,32 @@ select,input[type="text"],input[type="search"]{
   width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;
   background:var(--surface);color:var(--fg);font:inherit;
 }
-.btn{min-height:46px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 .95rem var(--sans);cursor:pointer}
+.btn{min-height:48px;padding:10px 18px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--fg);font:600 .97rem var(--sans);cursor:pointer}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn.ghost{background:transparent;color:var(--muted);font-weight:500}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.cardwrap{position:relative}
+.btn.yes{background:var(--k-green);border-color:var(--k-green);color:#fff}
+.app>section>.btn:not(.primary),.home>.btn:not(.primary),.actions .btn:not(.primary):not(.yes){border-color:var(--surface)}
+.btn.big{min-height:58px;font-size:1.12rem;font-weight:700}
+.btn.ghost{background:transparent;border-color:transparent!important;color:var(--muted);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.cardwrap{position:relative;margin:10px 14px 6px}
+.cardwrap::before{border-color:var(--k-blue);border-radius:26px;transform:rotate(2.5deg)}
+.cardwrap[data-lv="N4"]::before{border-color:var(--k-red)}
 .card{
-  width:100%;min-height:320px;padding:48px 20px 28px;background:var(--surface);color:var(--fg);
-  border:1px solid var(--line);border-radius:14px;font:inherit;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;
+  position:relative;width:100%;min-height:380px;padding:46px 18px 46px;background:var(--surface);color:var(--fg);
+  border:14px solid var(--e);border-radius:26px;font:inherit;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;
   overflow-wrap:anywhere;
 }
-.navarrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:64px;border:0;border-radius:12px;background:var(--track);color:var(--fg);font-size:2rem;line-height:1;cursor:pointer;z-index:2;opacity:.85}
-.navarrow.left{left:6px}.navarrow.right{right:6px}
-.navarrow:disabled{opacity:.25;cursor:default}
-#card{padding-inline:54px}
-.cardcount{position:absolute;top:14px;left:16px;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.speak{position:absolute;top:8px;right:10px;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--accent);font:500 .8rem var(--sans);cursor:pointer}
+.card .kci{position:absolute;right:12px;top:12px;width:58px;height:58px;font-size:2.1rem}
+.card .cpic{font-size:3.9rem;line-height:1.1}
+.card .jp.big{font-size:clamp(2rem,calc(min(61vw,420px)/var(--n,2)),5.4rem);line-height:1.18}
+.navarrow{position:absolute;top:168px;width:46px;height:46px;border:0;border-radius:50%;background:var(--fg);color:var(--surface);font:500 1.7rem/1 var(--sans);padding:0 0 4px;cursor:pointer;z-index:2}
+.navarrow.left{left:-14px}.navarrow.right{right:-14px}
+.navarrow:disabled{visibility:hidden}
+.cardcount{position:absolute;bottom:26px;left:0;right:0;text-align:center;pointer-events:none;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.speak{position:absolute;top:26px;left:26px;min-height:44px;padding:6px 16px;border:2px solid var(--line);border-radius:999px;background:var(--surface);color:var(--accent);font:600 .88rem var(--sans);cursor:pointer}
 .jp{font-family:var(--jp);font-weight:700}
+.jp.big{font-weight:900}
 .jp.big{font-size:clamp(2.6rem,14vw,4rem);line-height:1.15}
 .reading{font-family:var(--jp);font-size:1.3rem;color:var(--muted)}
 .reading.small{font-size:.95rem}
@@ -106,8 +122,8 @@ select,input[type="text"],input[type="search"]{
 .mean{font-size:1.5rem;font-weight:600;line-height:1.25}
 .mean.big{font-size:2rem}
 .lchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.lchips button{border:1px solid var(--line,var(--track));background:var(--track);color:var(--fg);border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
-.lchips button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.lchips button{border:0;background:var(--surface);color:var(--fg);border-radius:999px;min-height:38px;padding:6px 13px;font:500 .87rem var(--sans);cursor:pointer}
+.lchips button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .chip{margin-top:6px;padding:3px 10px;border-radius:999px;background:var(--track);color:var(--muted);font-size:.78rem}
 .tap{margin-top:10px;color:var(--muted);font-size:.85rem}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -132,14 +148,14 @@ select,input[type="text"],input[type="search"]{
 .fb strong{display:block}
 .fb.ok strong{color:var(--good)}
 .fb.no strong{color:var(--bad)}
-.score{font:700 3rem/1 var(--jp);color:var(--accent)}
+.score{font:700 3.2rem/1 var(--sans);color:var(--accent)}
 .missed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .missed li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
 .rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px}
 .rows li{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
 .rows li:first-child{border-top:0}
 .rows .w{min-width:0;overflow-wrap:anywhere}
-.rows .w .jp{font-size:1.25rem}
+.rows .w .jp{font-size:1.35rem}
 .rows .w small{display:block;color:var(--muted)}
 .rows .m{grid-column:1;color:var(--fg)}
 .rows .tools{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
@@ -166,7 +182,7 @@ details.panel form{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 #sheetTitle{margin:0;font-size:1.5rem}
 .cboxes{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .cbox{display:flex;flex-direction:column;align-items:center;gap:6px;width:160px}
-.cbox .target{width:150px;height:150px;border:1px solid var(--line);border-radius:10px;background:var(--bg);display:grid;place-items:center;overflow:hidden}
+.cbox .target{width:150px;height:150px;border:1px solid var(--line);border-radius:10px;background:var(--track);display:grid;place-items:center;overflow:hidden}
 .cinfo{font-size:.78rem;color:var(--muted);min-height:1.2em}
 .cbtns{display:flex;gap:6px}
 .cbtns .btn{min-height:36px;padding:4px 10px;font-size:.8rem}
@@ -180,7 +196,7 @@ details.gitem[open]>summary{border-bottom:1px solid var(--line)}
 .gbody{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .gbody p{color:var(--fg)}
 .lvl{flex:none;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--track);color:var(--accent);letter-spacing:.04em}
-.struct{font-family:var(--jp);color:var(--muted);background:var(--bg);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere}
+.struct{font-family:var(--jp);color:var(--fg);background:var(--track);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere}
 .ex{display:flex;flex-direction:column;gap:2px;padding-left:12px;border-left:2px solid var(--line)}
 .ex .jp{font-size:1.15rem;font-weight:500}
 .ex .mn{color:var(--muted)}
@@ -204,7 +220,7 @@ details.gitem[open]>summary{border-bottom:1px solid var(--line)}
 @media (max-height:700px){.card{min-height:240px;padding-top:44px}}
 @media (prefers-reduced-motion:no-preference){
   .bar i{transition:width .3s ease}
-  .opt,.btn,.tab{transition:background-color .15s ease,border-color .15s ease}
+  .opt,.btn,.mtile{transition:background-color .15s ease,border-color .15s ease}
 }
 body{margin:0}
 .acct{gap:10px}
@@ -227,40 +243,41 @@ body{margin:0}
   padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 24px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:-8px 0 24px rgba(0,0,0,.18)}
 .menu[hidden],.menuback[hidden]{display:none}
 .menu-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
-.menu-head h2{margin:0;font:700 1.15rem/1.2 var(--jp)}
+.menu-head h2{margin:0;font:700 1.15rem/1.2 var(--sans)}
 .menu-lbl{margin:6px 0 0;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .menu{width:min(360px,92vw)}
 .menu-page{display:flex;flex-direction:column;gap:10px}
 .menu-page[hidden]{display:none}
 .menu-head{justify-content:flex-start;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .menu-head .themesw{margin-left:auto}
-.m-ava{flex:none;width:44px;height:44px;border-radius:50%;background:var(--seal);color:#fff;display:grid;place-items:center;font:700 1.4rem/1 var(--jp)}
+.m-ava{flex:none;width:44px;height:44px;border-radius:50%;background:var(--seal);color:#fff;display:grid;place-items:center;font:900 1.5rem/1 var(--jp)}
 .m-who{display:flex;flex-direction:column;min-width:0}
 .m-sub{color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}
-.m-lvl{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);font:inherit;text-align:left;cursor:pointer}
-.m-badge{flex:none;width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#E0A23B,#C2662E);color:#fff;display:grid;place-items:center;font:800 1rem/1 var(--sans)}
+.m-lvl{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:0;border-radius:16px;background:var(--track);color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.m-badge{flex:none;width:48px;height:48px;border-radius:50%;background:var(--e);color:#fff;display:grid;place-items:center;font:700 1rem/1 var(--sans)}
 .m-lvl-body{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
 .m-lvl-top{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
-.m-bar{display:block;height:8px;background:var(--track);border-radius:4px;overflow:hidden}
-.m-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#E0A23B,#E06A3B);border-radius:4px}
+.m-bar{display:block;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.m-bar i{display:block;height:100%;width:0;background:var(--k-red);border-radius:4px}
 .m-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.m-stat{display:flex;flex-direction:column;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.m-stat{display:flex;flex-direction:column;padding:10px 14px;border-radius:16px;background:var(--track)}
 .m-stat b{font-size:1.2rem;font-variant-numeric:tabular-nums}
 .m-stat span{font-size:.78rem;color:var(--muted)}
 .m-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.mtile{position:relative;overflow:hidden;min-height:72px;padding:12px;border:0;border-radius:12px;color:#fff;text-align:left;cursor:pointer;font:700 .95rem/1.2 var(--sans);display:flex;align-items:center}
-.mtile .mt-l{position:relative;z-index:1;max-width:72%;text-shadow:0 1px 2px rgba(0,0,0,.25)}
-.mtile .mt-g{position:absolute;right:-4px;bottom:-14px;font:700 3.6rem/1 var(--jp);opacity:.28}
-.mtile:hover{filter:brightness(1.08)}
+.mtile{position:relative;min-height:92px;padding:10px 10px 9px;border:8px solid var(--e);border-radius:18px;background:var(--surface);color:var(--fg);text-align:left;cursor:pointer;font:600 1rem/1.2 var(--sans);display:flex;flex-direction:column;justify-content:flex-end;gap:3px;min-width:0}
+.mtile .mt-l{overflow-wrap:break-word;hyphens:auto}
+.mtile small{font:400 .8rem/1.25 var(--sans);color:var(--muted)}
+.mtile .mt-g{order:-1;align-self:flex-end;flex:none;width:34px;height:34px;margin:-5px -5px auto 0;border-radius:50%;background:var(--e);color:#fff;display:grid;place-items:center;font:900 1.2rem/1 var(--jp)}
+.mtile:hover{background:color-mix(in srgb,var(--e) 9%,var(--surface))}
 .mtile[aria-current="true"]{outline:3px solid var(--accent);outline-offset:2px}
-.mtile.c1{background:linear-gradient(135deg,#2F4390,#4A62C4)}
-.mtile.c2{background:linear-gradient(135deg,#8A2C3B,#C2443B)}
-.mtile.c3{background:linear-gradient(135deg,#1F6B4A,#2E9466)}
-.mtile.c4{background:linear-gradient(135deg,#5B3A94,#8158C7)}
-.mtile.c5{background:linear-gradient(135deg,#9A5A12,#C98422)}
-.mtile.c6{background:linear-gradient(135deg,#17607A,#2389A8)}
-.mtile.c7{background:linear-gradient(135deg,#4A4F63,#6B7290)}
-.mtile.c8{background:linear-gradient(135deg,#7A2F6B,#A8478F)}
+.mtile.c1{--e:var(--k-blue)}
+.mtile.c2{--e:var(--k-green)}
+.mtile.c3{--e:var(--k-red)}
+.mtile.c4{--e:var(--k-violet)}
+.mtile.c5{--e:var(--k-violet)}
+.mtile.c6{--e:var(--k-pink)}
+.mtile.c7{--e:var(--k-green)}
+.mtile.c8{--e:var(--k-blue)}
 .m-back{align-self:flex-start;border:0;background:transparent;color:var(--accent);font:600 .95rem var(--sans);padding:8px 0;cursor:pointer}
 .menu-page h3{margin:0;font-size:1.1rem}
 .m-levels{display:flex;flex-direction:column;gap:12px}
@@ -285,7 +302,7 @@ body{margin:0}
 .hwq input{flex:1;min-width:0;min-height:44px;font:500 1.3rem/1 var(--jp)}
 .hwq .btn{min-height:44px}
 .hwq input::placeholder{font-size:.9rem}
-.hwpad{position:relative;width:min(280px,100%);aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.hwpad{position:relative;width:min(280px,100%);aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:var(--track);overflow:hidden}
 .hwpad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
 .hwcands{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;min-height:48px;width:100%}
 .hwcands button{width:48px;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font:500 1.6rem/1 var(--jp);cursor:pointer;padding:0}
@@ -296,12 +313,10 @@ body{margin:0}
 .hwbtns .btn{min-height:40px;padding:6px 14px;font-size:.88rem}
 
 /* ---------- word game ---------- */
-.mtile.c9{grid-column:span 2;min-height:64px;background:linear-gradient(135deg,#B5462E,#E08A2E)}
-.gpromo{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;border-radius:14px;background:linear-gradient(135deg,#B5462E,#E08A2E);color:#fff;font:inherit;text-align:left;cursor:pointer}
-.gpromo.tpromo{background:linear-gradient(135deg,#2F4390,#4C6FC4)}
+.mtile.c9{--e:var(--k-pink)}
 .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:8px}
 .topics[hidden],.topicbar[hidden]{display:none}
-.topic{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);font:inherit;font-size:.88rem;line-height:1.2;text-align:left;cursor:pointer}
+.topic{display:flex;align-items:center;gap:8px;min-height:54px;padding:8px 12px;border:0;border-radius:14px;background:var(--surface);color:var(--fg);font:inherit;font-weight:500;font-size:.9rem;line-height:1.2;text-align:left;cursor:pointer}
 .topic:hover{border-color:var(--accent)}
 .topic .tp-ic{flex:none;font-size:1.3rem;line-height:1}
 .topic .tp-n{flex:1;min-width:0;overflow-wrap:break-word}
@@ -309,11 +324,6 @@ body{margin:0}
 .topicbar{display:flex;flex-direction:column;gap:10px}
 .topicbar h2{display:flex;align-items:center;gap:8px;margin:0;font-size:1.15rem}
 .topicacts{display:flex;flex-wrap:wrap;gap:8px}
-.gpromo .gp-ic{font-size:2rem;line-height:1}
-.gpromo .gp-b{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
-.gpromo b{font-size:1.05rem}
-.gpromo small{opacity:.9}
-.gpromo .gp-go{font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.22)}
 .ghead{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .glvl{display:flex;align-items:baseline;gap:6px;white-space:nowrap;min-width:0}
 .glvl small{color:var(--muted);font-size:.8rem}
@@ -353,7 +363,7 @@ body{margin:0}
 .gcell.cur{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
 .gpager{display:flex;align-items:center;justify-content:space-between;gap:8px}
 /* ---------- JLPT exams ---------- */
-.mtile.c10,.gpromo.xpromo{background:linear-gradient(135deg,#6A2C6E,#B0467A)}
+.mtile.c10{--e:var(--k-green)}
 .xroot{display:flex;flex-direction:column;gap:12px;min-width:0}
 .xh{margin:0;font-size:1.2rem}
 .hint.xl{text-align:left}
@@ -426,10 +436,50 @@ body{margin:0}
 .xline.right>b,.xline.right .jp{color:var(--good)}
 .xsum{align-items:stretch}
 .xsum .score,.xsum>p{text-align:center}
-.xsubmit{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 max(10px,env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+.xsubmit{position:sticky;bottom:var(--nav);z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 max(10px,env(safe-area-inset-bottom,0px));background:var(--bg);border-top:0}
 .xcount{color:var(--muted);font-variant-numeric:tabular-nums}
 .xbl{white-space:nowrap}
 @media (max-width:380px){.gbox{width:38px;height:44px;font-size:1.35rem}.gtile{min-width:42px;height:48px;font-size:1.3rem}}
+
+/* ---------- karuta: shared finish ---------- */
+::placeholder{color:var(--muted);opacity:1}
+@media (max-width:380px){.topsearch .sbox input[type="search"]{font-size:.92rem}}
+.panel,.empty,.rows,.xpass,.xlv,.kcell,.sheetbox{border-color:transparent;border-radius:18px}
+.panel.xq.ok{border-color:var(--good)}.panel.xq.no{border-color:var(--bad)}
+.xlv:hover,.kcell:hover{border-color:var(--accent)}
+.xseg{background:var(--surface);border-radius:999px}.xseg button{border-radius:999px}
+.xseg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+select,input[type="text"],input[type="search"]{border-width:2px;border-radius:14px}
+.app>section>.row select,.app>section>.row input,.stack>.row select{border-color:var(--surface)}
+.field span{text-transform:none;letter-spacing:0;font-size:.84rem;font-weight:500}
+.opt{border-width:2px;border-radius:14px}
+.gbox,.gtile,.gcell{border-radius:12px}
+.topsearch .sbox{display:flex;align-items:center;background:var(--surface);border-radius:999px;padding:4px 5px 4px 16px;gap:6px}
+.topsearch .sbox:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.topsearch .sbox>svg{flex:none;width:22px;height:22px;color:var(--muted)}
+.topsearch .sbox input[type="search"]{flex:1;min-width:0;min-height:42px;padding:6px 4px;border:0;background:transparent;outline:0}
+.hwtog{flex:none;display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:var(--track);color:var(--accent);cursor:pointer}
+.hwtog[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink)}
+.hwtog svg,.topsearch .sbox>svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hwtog svg{width:22px;height:22px}
+.home .m-grid{gap:11px}
+.tog{border-radius:999px;padding-inline:14px}
+.acct .btn.ghost{border-color:var(--line)!important;color:var(--fg);text-decoration:none}
+.filters>summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--surface);font-weight:500;cursor:pointer;list-style:none}
+.filters>summary::-webkit-details-marker{display:none}
+.filters>summary::after{content:"";flex:none;width:9px;height:9px;margin:-4px 3px 0 auto;border:solid var(--accent);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.filters[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.filters>summary span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filters>summary #lSumLv{flex:none;font-weight:700;color:var(--accent)}
+.filters>.row{padding:12px 0 2px}
+.filters .row select{border-color:var(--surface)}
+@media (min-width:900px){
+  .app:has(#view-home:not([hidden])){max-width:920px}
+  .app>.home{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;align-items:start}
+  .home .deck{grid-row:1;margin-top:10px}.home #homeLearn{grid-row:2}
+  .home .m-grid{grid-column:2;grid-row:1 / span 2}
+  .home .progress,.home .acct{grid-column:1 / -1}
+}
 </style>
 
 <main class="app">
@@ -439,16 +489,29 @@ body{margin:0}
       <div>
         <h1>Япон үгийн дэвтэр</h1>
       </div>
-      <button type="button" id="menuBtn" class="menubtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu" aria-label="Цэс" title="Цэс">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-      </button>
     </div>
     <div class="topsearch" role="search">
       <div class="sbox">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
         <input id="search" type="search" placeholder="Япон, монгол эсвэл англи үг" aria-label="Хайх" enterkeyhint="search">
+        <button type="button" id="hwTog" class="hwtog" aria-expanded="false" aria-controls="hwPanel" aria-label="Ханз бичиж хайх" title="Ханз бичиж хайх"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19zM14 6.500l3.500 3.500"/></svg></button>
       </div>
     </div>
-    <div id="acct" class="panel acct" aria-live="polite"><p class="note">Ачааллаж байна…</p></div>
+    <section id="hwPanel" class="panel hw" hidden aria-labelledby="hwTitle">
+      <h2 id="hwTitle">Ханз бичиж хайх</h2>
+      <p class="hint">Ханзаа доорх нүдэнд бич. Таарсан ханзыг дарвал дээрх мөрөнд нэмэгдэнэ, дараа нь «Хайх» дар.</p>
+      <div class="hwq">
+        <input id="hwQ" type="text" lang="ja" readonly placeholder="Бичсэн ханз энд гарна" aria-label="Бичсэн ханз">
+        <button type="button" id="hwGo" class="btn primary">Хайх</button>
+      </div>
+      <div class="hwpad"><canvas id="hwCanvas" aria-label="Ханз бичих талбай"></canvas></div>
+      <div id="hwCands" class="hwcands" aria-live="polite"></div>
+      <div class="hwbtns">
+        <button type="button" id="hwUndo" class="btn">Буцаах</button>
+        <button type="button" id="hwClear" class="btn">Арилгах</button>
+        <button type="button" id="hwDel" class="btn">⌫ Ханз устгах</button>
+      </div>
+    </section>
   </header>
 
   <div id="menuBack" class="menuback" hidden></div>
@@ -514,53 +577,46 @@ body{margin:0}
   </aside>
 
   <section id="view-home" class="home" aria-label="Нүүр">
-    <section class="today" aria-labelledby="tdTitle">
-      <span class="td-pic" id="tdPic" aria-hidden="true"></span>
-      <div class="td-head"><span id="tdTitle" class="td-t">Өнөөдрийн үг</span><span class="td-lvl" id="tdLvl"></span></div>
-      <button type="button" class="td-word" id="tdWord" lang="ja" aria-label="Сонсох"></button>
-      <div class="td-kana" id="tdKana" lang="ja"></div>
-      <div class="td-mn" id="tdMn"></div>
-      <div class="td-btns">
-        <button type="button" class="btn small" id="tdSay">Сонсох</button>
-        <button type="button" class="btn small" id="tdNext">Өөр үг</button>
-      </div>
-      <div class="progress">
-        <div class="progress-text"><span id="pText"></span><span id="pPct"></span></div>
-        <div class="bar" role="progressbar" aria-label="Мэдсэн үгийн хувь" id="pWrap"><i id="pBar"></i></div>
-      </div>
-    </section>
-    <button type="button" id="gPromo" class="gpromo"><span class="gp-ic" aria-hidden="true">🎯</span><span class="gp-b"><b>Үг таах тоглоом</b><small id="gPromoLvl"></small></span><span class="gp-go">Тоглох</span></button>
-    <button type="button" id="examPromo" class="gpromo xpromo"><span class="gp-ic" aria-hidden="true">🎧</span><span class="gp-b"><b>Шалгалт</b><small>N5–N1 · бичгийн ба сонсголын шалгалт</small></span><span class="gp-go">Эхлэх</span></button>
-    <button type="button" id="topicPromo" class="gpromo tpromo"><span class="gp-ic" aria-hidden="true">🗂️</span><span class="gp-b"><b>Сэдвээр үзэх</b><small id="topicPromoN"></small></span><span class="gp-go">Үзэх</span></button>
-    <section id="hwPanel" class="panel hw" aria-labelledby="hwTitle">
-      <h2 id="hwTitle">Ханз бичиж хайх</h2>
-      <p class="hint">Ханзаа доорх нүдэнд бич. Таарсан ханзыг дарвал дээрх мөрөнд нэмэгдэнэ, дараа нь «Хайх» дар.</p>
-      <div class="hwq">
-        <input id="hwQ" type="text" lang="ja" readonly placeholder="Бичсэн ханз энд гарна" aria-label="Бичсэн ханз">
-        <button type="button" id="hwGo" class="btn primary">Хайх</button>
-      </div>
-      <div class="hwpad"><canvas id="hwCanvas" aria-label="Ханз бичих талбай"></canvas></div>
-      <div id="hwCands" class="hwcands" aria-live="polite"></div>
-      <div class="hwbtns">
-        <button type="button" id="hwUndo" class="btn">Буцаах</button>
-        <button type="button" id="hwClear" class="btn">Арилгах</button>
-        <button type="button" id="hwDel" class="btn">⌫ Ханз устгах</button>
-      </div>
-    </section>
+    <div class="deck">
+      <section class="today" id="today" aria-labelledby="tdTitle">
+        <div class="td-head"><span class="td-t"><span id="tdTitle">Өнөөдрийн үг</span><span class="td-lvl" id="tdLvl"></span></span><span class="kci" id="tdCi" lang="ja" aria-hidden="true"></span></div>
+        <span class="td-pic" id="tdPic" aria-hidden="true"></span>
+        <button type="button" class="td-word" id="tdWord" lang="ja" aria-label="Сонсох"></button>
+        <div class="td-kana" id="tdKana" lang="ja"></div>
+        <div class="td-mn" id="tdMn"></div>
+        <div class="td-btns">
+          <button type="button" class="btn small" id="tdSay">Сонсох</button>
+          <button type="button" class="btn small" id="tdNext">Өөр үг</button>
+        </div>
+      </section>
+    </div>
+    <button type="button" id="homeLearn" class="btn primary big">Цээжлэх</button>
+    <div class="m-grid">
+      <button type="button" class="mtile c10" id="examPromo"><span class="mt-l">Шалгалт</span><small>N5–N1, сонсголтой</small><span class="mt-g" lang="ja" aria-hidden="true">試</span></button>
+      <button type="button" class="mtile c9" id="gPromo"><span class="mt-l">Тоглоом</span><small id="gPromoLvl"></small><span class="mt-g" lang="ja" aria-hidden="true">遊</span></button>
+      <button type="button" class="mtile c1" id="topicPromo"><span class="mt-l">Сэдвээр үзэх</span><small id="topicPromoN"></small><span class="mt-g" lang="ja" aria-hidden="true">題</span></button>
+      <button type="button" class="mtile c3" data-view="kana"><span class="mt-l">Үсэг</span><small>Хирагана, катакана</small><span class="mt-g" lang="ja" aria-hidden="true">あ</span></button>
+      <button type="button" class="mtile c4" data-view="grammar"><span class="mt-l">Дүрэм</span><small>N5 – N1 бүгд</small><span class="mt-g" lang="ja" aria-hidden="true">文</span></button>
+      <button type="button" class="mtile c2" data-view="quiz"><span class="mt-l">Шинэ үгийн шалгалт</span><span class="mt-g" lang="ja" aria-hidden="true">問</span></button>
+    </div>
+    <div class="panel progress">
+      <div class="progress-text"><span id="pText"></span><span id="pPct"></span></div>
+      <div class="bar" role="progressbar" aria-label="Мэдсэн үгийн хувь" id="pWrap"><i id="pBar"></i></div>
+    </div>
+    <div id="acct" class="panel acct" aria-live="polite"><p class="note">Ачааллаж байна…</p></div>
   </section>
 
-  <nav class="tabs" role="tablist" aria-label="Хэсэг" hidden>
-    <button class="tab tab-home" id="tab-home" data-view="home" type="button" aria-label="Нүүр" title="Нүүр"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button>
-    <button class="tab" role="tab" id="tab-learn" data-view="learn" aria-selected="true" type="button">Цээжлэх</button>
-    <button class="tab" role="tab" id="tab-quiz" data-view="quiz" aria-selected="false" type="button">Шинэ үгийн шалгалт</button>
-    <button class="tab" role="tab" id="tab-kana" data-view="kana" aria-selected="false" type="button">Кана</button>
-    <button class="tab" role="tab" id="tab-grammar" data-view="grammar" aria-selected="false" type="button">Дүрэм</button>
-    <button class="tab" role="tab" id="tab-list" data-view="list" aria-selected="false" type="button">Үгсийн сан</button>
-    <button class="tab" role="tab" id="tab-game" data-view="game" aria-selected="false" type="button" hidden>Тоглоом</button>
-    <button class="tab" role="tab" id="tab-exam" data-view="exam" aria-selected="false" type="button" hidden>Шалгалт</button>
+  <nav class="tabs" aria-label="Хэсэг">
+    <button class="tab" id="tab-home" data-view="home" type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg><span>Нүүр</span></button>
+    <button class="tab" id="tab-learn" data-view="learn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h12v14H4zM8 3.500h12V17"/></svg><span>Цээжлэх</span></button>
+    <button class="tab" id="tab-exam" data-view="exam" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 9l1.500 1.500L13 8M9 15h6"/></svg><span>Шалгалт</span></button>
+    <button class="tab" id="tab-game" data-view="game" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 5 5v1a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5v-1a5 5 0 0 1 5-5zM7.500 10.500v4M5.500 12.500h4M15.500 12.500h.01M18 11h.01"/></svg><span>Тоглоом</span></button>
+    <button class="tab" id="menuBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Цэс</span></button>
   </nav>
 
-  <section id="view-learn" role="tabpanel" aria-labelledby="tab-learn" hidden>
+  <section id="view-learn" aria-label="Цээжлэх" hidden>
+    <details class="filters">
+    <summary aria-label="Тохиргоо"><span id="lSumLv"></span><span id="lSumCat"></span></summary>
     <div class="row">
       <label class="field"><span>Түвшин</span>
         <select id="lLevel"><option value="all">Бүх түвшин</option><option value="N5">N5</option><option value="N4">N4</option><option value="N3">N3</option><option value="N2">N2</option><option value="N1">N1</option><option value="N1+">N1+</option></select>
@@ -579,6 +635,7 @@ body{margin:0}
         <select id="lAuto"><option value="off">Гараар</option><option value="on">Автомат</option></select>
       </label>
     </div>
+    </details>
     <div id="cardWrap" class="cardwrap">
       <button type="button" id="card" class="card"></button>
       <button type="button" id="prevCard" class="navarrow left" aria-label="Өмнөх үг">‹</button>
@@ -588,7 +645,7 @@ body{margin:0}
     </div>
     <div id="actions" class="actions">
       <button type="button" id="again" class="btn">Дахин үзнэ</button>
-      <button type="button" id="gotit" class="btn primary">Мэдсэн</button>
+      <button type="button" id="gotit" class="btn yes">Мэдсэн</button>
     </div>
     <button type="button" id="strokeBtn" class="btn" hidden>Ханз бичих дараалал</button>
     <p id="learnHint" class="hint">Картыг дарж утгыг нь хар. «Дахин үзнэ» гэсэн үг дараа нь дахин гарна. Картын хоёр талын сумаар өмнөх, дараагийн үг рүү шилжинэ.</p>
@@ -602,11 +659,11 @@ body{margin:0}
     </div>
   </section>
 
-  <section id="view-exam" role="tabpanel" aria-labelledby="tab-exam" hidden>
+  <section id="view-exam" aria-label="Шалгалт" hidden>
     <div id="examRoot" class="xroot"><p class="note">Ачаалж байна…</p></div>
   </section>
 
-  <section id="view-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+  <section id="view-quiz" aria-label="Шинэ үгийн шалгалт" hidden>
     <form id="qSetup" class="panel">
       <h2>Шинэ үгийн шалгалт</h2>
       <div class="row">
@@ -656,7 +713,7 @@ body{margin:0}
     <div id="qResult" class="panel" hidden></div>
   </section>
 
-  <section id="view-kana" role="tabpanel" aria-labelledby="tab-kana" hidden>
+  <section id="view-kana" aria-label="Үсэг" hidden>
     <div id="kanaBrowse" class="stack">
       <div class="row">
         <label class="field"><span>Үсэг</span>
@@ -691,7 +748,7 @@ body{margin:0}
     <div id="kqResult" class="panel" hidden></div>
   </section>
 
-  <section id="view-grammar" role="tabpanel" aria-labelledby="tab-grammar" hidden>
+  <section id="view-grammar" aria-label="Дүрэм" hidden>
     <div class="row">
       <label class="field"><span>Түвшин</span>
         <select id="gLevel"><option value="all">N5 – N1 бүгд</option><option value="N5">N5</option><option value="N4">N4</option><option value="N3">N3</option><option value="N2">N2</option><option value="N1">N1</option></select>
@@ -702,8 +759,8 @@ body{margin:0}
     <div id="gList" class="stack"></div>
   </section>
 
-  <section id="view-list" role="tabpanel" aria-labelledby="tab-list" hidden>
-    <div class="row">
+  <section id="view-list" aria-label="Үгсийн сан" hidden>
+    <div class="row" hidden>
       <label class="field"><span>Түвшин</span>
         <select id="sLevel"><option value="all">Бүх түвшин</option><option value="N5">N5</option><option value="N4">N4</option><option value="N3">N3</option><option value="N2">N2</option><option value="N1">N1</option><option value="N1+">N1+</option></select>
       </label>
@@ -735,7 +792,7 @@ body{margin:0}
     <button type="button" id="resetBtn" class="btn ghost">Явцыг арилгах</button>
   </section>
 
-  <section id="view-game" role="tabpanel" aria-labelledby="tab-game" hidden>
+  <section id="view-game" aria-label="Тоглоом" hidden>
     <div id="gPlay" class="panel">
       <div class="ghead">
         <div class="glvl"><span>Түвшин</span> <b id="gLvlNo"></b><small id="gLvlOf"></small></div>
@@ -1056,6 +1113,9 @@ function startApp(ROWS) {
     $('#tdLvl').textContent = w.level || '';
     $('#tdWord').dataset.say = w.kana || w.jp;
     $('#tdPic').textContent = wordPic(w);
+    $('#tdCi').textContent = Array.from(w.kana || w.jp)[0];
+    $('#tdWord').style.setProperty('--n', Array.from(w.jp).length);
+    $('#today').setAttribute('data-lv', w.level || '');
   }
   $('#tdWord').addEventListener('click', function () { speak(this.dataset.say); });
   $('#tdSay').addEventListener('click', function () { speak($('#tdWord').dataset.say); });
@@ -1089,18 +1149,24 @@ function startApp(ROWS) {
   function showView(name) {
     var home = name === 'home';
     $('#view-home').hidden = !home;
-    $('.tabs').hidden = home;
     if (home) renderHome();
     if (name === 'game') openGame();
     if (name === 'exam') openExam(); else if (exam) exam.stop();
     ['learn', 'quiz', 'kana', 'grammar', 'list', 'game', 'exam'].forEach(function (v) {
       $('#view-' + v).hidden = v !== name;
-      $('#tab-' + v).setAttribute('aria-selected', v === name ? 'true' : 'false');
     });
+    document.querySelectorAll('.tab[data-view]').forEach(function (b) {
+      if (b.getAttribute('data-view') === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    view = name;
   }
-  document.querySelectorAll('.tab').forEach(function (b) {
-    b.addEventListener('click', function () { showView(b.getAttribute('data-view')); });
+  var view = 'home';
+  function goView(name) { showView(name); window.scrollTo(0, 0); }
+  window.kotobaView = { go: goView, get: function () { return view; } };
+  document.querySelectorAll('[data-view]').forEach(function (b) {
+    b.addEventListener('click', function () { goView(b.getAttribute('data-view')); });
   });
+  $('#homeLearn').addEventListener('click', function () { goView('learn'); });
   $('.brand h1').addEventListener('click', function () { showView('home'); window.scrollTo(0, 0); });
 
   /* ---------- JLPT exams: questions, page and audio live in exams.js and audio/, loaded on first use ---------- */
@@ -1110,7 +1176,7 @@ function startApp(ROWS) {
     if (examLoading) return;
     examLoading = true;
     var root = $('#examRoot'), s = document.createElement('script');
-    s.src = 'exams.js?v=c6f4bbe2';
+    s.src = 'exams.js?v=c7917000';
     s.onload = function () {
       examLoading = false;
       exam = window.kotobaExam({ el: el, store: store, save: save, shuffle: shuffle, root: root, quiet: function () { stopAudio(); if (canSpeak) { try { speechSynthesis.cancel(); } catch (e) {} } } });
@@ -1141,7 +1207,9 @@ function startApp(ROWS) {
     renderCard();
   }
   function renderCard() {
-    var done = learn.idx >= learn.queue.length;
+    var done = learn.idx >= learn.queue.length, lc = $('#lCat');
+    $('#lSumLv').textContent = $('#lLevel').selectedOptions[0].text;
+    $('#lSumCat').textContent = lc.value === 'all' || !lc.value ? 'Бүх ангилал' : lc.value;
     $('#cardWrap').hidden = done;
     $('#actions').hidden = done;
     $('#learnHint').hidden = done;
@@ -1150,6 +1218,9 @@ function startApp(ROWS) {
     if (done) return;
     var w = learn.queue[learn.idx], c = $('#card');
     c.textContent = '';
+    c.style.setProperty('--n', Array.from(w.jp).length);
+    $('#cardWrap').setAttribute('data-lv', w.level || '');
+    if (learn.flipped) c.append(el('span', { class: 'kci', lang: 'ja', 'aria-hidden': 'true', text: Array.from(w.kana || w.jp)[0] }), el('span', { class: 'cpic', 'aria-hidden': 'true', text: wordPic(w) }));
     var rev = $('#lDir').value === 'mj';
     if (rev && !learn.flipped) c.append(el('span', { class: 'mean big', text: w.mn }));
     else c.append(el('span', { class: 'jp big', lang: 'ja', text: w.jp }));
@@ -1700,11 +1771,13 @@ function startApp(ROWS) {
       s.onerror = function () { loading = false; s.remove(); msg('Ханзны өгөгдөл ачаалагдсангүй.'); };
       document.head.append(s);
     }
+    function toggle(open) { panel.hidden = !open; $('#hwTog').setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) size(); }
+    $('#hwTog').addEventListener('click', function () { toggle(panel.hidden); });
     $('#hwGo').addEventListener('click', function () {
       var q = input.value.trim(); if (!q) return;
       var box = $('#search'); box.value = q;
       box.dispatchEvent(new Event('input', { bubbles: true }));
-      window.scrollTo(0, 0);
+      toggle(false); window.scrollTo(0, 0);
     });
     cv.addEventListener('pointerdown', load);
     $('#hwUndo').addEventListener('click', function () { strokes.pop(); draw(); schedule(); });
@@ -2495,6 +2568,8 @@ GRAMMAR = GRAMMAR.concat([
   [['Сэдвээр', 'テーマ別', 'By topic'], ['Үгийн аймгаар', '品詞別', 'By part of speech'], ['Сэдвүүд', 'テーマ', 'Topics'],
    ['Бүх сэдэв', 'すべてのテーマ', 'All topics'], ['Сэдвээр үзэх', 'テーマ別に見る', 'Browse by topic'], ['Үзэх', '見る', 'Open']]
     .forEach(function (t) { JA[t[0]] = t[1]; EN[t[0]] = t[2]; });
+  JA['N5–N1, сонсголтой'] = 'N5〜N1・聴解つき'; EN['N5–N1, сонсголтой'] = 'N5–N1, with listening';
+  JA['Хирагана, катакана'] = 'ひらがな・カタカナ'; EN['Хирагана, катакана'] = 'Hiragana, katakana';
   JAP.push([/^(\d+) сэдэв, (\d+) үг$/, '$1テーマ・$2語']);
   ENP.push([/^(\d+) сэдэв, (\d+) үг$/, '$1 topics, $2 words']);
   [['Шалгалт', '模試', 'Exams'], ['Шинэ үгийн шалгалт', '単語テスト', 'Vocabulary quiz'], ['Эхлэх', '始める', 'Start'], ['N5–N1 · бичгийн ба сонсголын шалгалт', 'N5〜N1・筆記と聴解', 'N5–N1 · written and listening'],
@@ -3086,7 +3161,7 @@ var SUPABASE_KEY = 'sb_publishable_mZ3-yOcid4MBqvOg4_UWJw_-vqR91ao';            
   var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   function saved() { try { var t = localStorage.getItem(KEY); return (t === 'dark' || t === 'light') ? t : null; } catch (e) { return null; } }
   function isDark() { var t = saved(); return t ? t === 'dark' : !!(mq && mq.matches); }
-  function paint() { if (btn) btn.setAttribute('aria-pressed', isDark() ? 'true' : 'false'); }
+  function paint() { document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = isDark() ? '#14173A' : '#FFCB2E'; }); if (btn) btn.setAttribute('aria-pressed', isDark() ? 'true' : 'false'); }
   if (btn) btn.addEventListener('click', function () {
     var next = isDark() ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
@@ -3121,7 +3196,7 @@ var SUPABASE_KEY = 'sb_publishable_mZ3-yOcid4MBqvOg4_UWJw_-vqR91ao';            
     var st = stats(), lv = st.levels || {}, u = window.kotobaUser, r = st.results || [];
     $('mWho').textContent = u ? u.email : 'Зочин';
     var i = current(lv), name = i < 0 ? 'N1' : ORDER[i], x = lv[name] || { k: 0, n: 0 }, p = pct(x.k, x.n);
-    $('mLvlBadge').textContent = name;
+    $('mLvlBadge').textContent = name; $('mLvlBadge').setAttribute('data-lv', name);
     $('mLvlName').textContent = i < 0 ? 'Бүх түвшин ✓' : name;
     $('mLvlNext').textContent = i >= 0 && i < ORDER.length - 1 ? '→ ' + ORDER[i + 1] : '';
     $('mLvlCount').textContent = x.k + ' / ' + x.n;
@@ -3158,8 +3233,7 @@ var SUPABASE_KEY = 'sb_publishable_mZ3-yOcid4MBqvOg4_UWJw_-vqR91ao';            
       rb.append(ul);
     }
     menu.querySelectorAll('.mtile').forEach(function (b) {
-      var t = $('tab-' + b.getAttribute('data-go'));
-      b.setAttribute('aria-current', t && t.getAttribute('aria-selected') === 'true' ? 'true' : 'false');
+      b.setAttribute('aria-current', b.getAttribute('data-go') === window.kotobaView.get() ? 'true' : 'false');
     });
   }
   function open() {
@@ -3180,9 +3254,8 @@ var SUPABASE_KEY = 'sb_publishable_mZ3-yOcid4MBqvOg4_UWJw_-vqR91ao';            
     if (v === '@level') { page('menuLevel'); return; }
     if (v === '@results') { page('menuResults'); return; }
     close(false);
-    if (v === 'acct') { var a = $('acct'); if (a) a.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-    var t = $('tab-' + v);
-    if (t) { t.click(); t.focus(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    if (v === 'acct') { window.kotobaView.go('home'); var a = $('acct'); if (a) a.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    window.kotobaView.go(v);
   }
   btn.addEventListener('click', open);
   closeB.addEventListener('click', function () { close(); });
