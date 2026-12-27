@@ -10,6 +10,8 @@ site/            Нийтлэгдэх сайт (GitHub Pages зөвхөн энэ
   index.html     Үндсэн хуудас (үнэгүй хувилбар, анхны 3176 үг дотор нь)
   words-more.js  Нэмэлт 12 544 үг (id 3176-аас). Шинэ үгийг зөвхөн төгсгөлд нь нэмнэ; нэмсний дараа index.html доторх `words-more.js?v=...` дугаарыг солино
   kanji-hw.js    Ханз бичих дасгалын өгөгдөл
+  exams.js       JLPT/NAT-TEST загварын бичгийн (T), сонсголын (L) шалгалт N5–N1: асуулт, зураг, хуудасны код. Өөрчилсний дараа index.html доторх `exams.js?v=...` дугаарыг солино
+  audio/         Сонсголын шалгалтын 50 аудио (n5-01.mp3 …)
   robots.txt
   sitemap.xml
 tolbortei/
@@ -38,3 +40,7 @@ Publishable (anon) түлхүүр нийтэд харагдах нь зүгээ�
 ## Үгсийн эх сурвалж
 
 `site/words-more.js`-ийн япон үг, уншлага, англи утга нь [JMdict/EDICT](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project) толиос авсан бөгөөд [EDRDG](https://www.edrdg.org/edrdg/licence.html)-ийн өмч, CC BY-SA 4.0 лицензтэй. JLPT түвшин: [open-anki-jlpt-decks](https://github.com/jamsinclair/open-anki-jlpt-decks) (MIT). Монгол орчуулга, сэдвийн ангилал нь энэ төслийнх. `N1+` = JLPT-ийн жагсаалтад ороогүй үг.
+
+## Шалгалтын эх сурвалж
+
+`site/exams.js`-ийн асуулт, яриа, зургийг энэ төсөлд зориулж шинээр зохиосон, албан ёсны шалгалтаас хуулаагүй. Аудиог [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0) дууны загвараар үүсгэсэн.
