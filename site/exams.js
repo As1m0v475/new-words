@@ -327,7 +327,7 @@ window.KOTOBA_EXAMS = {"v":"81585a9a","T":{"N5":{"min":20,"p":["わたしは　�
         var b = el('button', { type: 'button', 'aria-pressed': m === mode ? 'true' : 'false', text: MODE[m] });
         b.addEventListener('click', function () { mode = m; home(); }); seg.append(b);
       });
-      root.append(el('h2', { class: 'xh', text: 'JLPT, NAT-TEST загварын шалгалт' }), seg);
+      root.append(el('h2', { class: 'xh', text: 'Шалгалт' }), seg);
       root.append(el('p', { class: 'hint xl', text: mode === 'write'
         ? 'Үг, ханз, дүрэм, унших гэсэн хэсэгтэй. Бүх асуултад хариулаад илгээхэд оноо, зөв хариулт, тайлбар гарна.'
         : 'Асуулт бүрийн «Сонсох» товчийг дарж сонсоод хариулна. Жинхэнэ шалгалтад нэг л удаа сонсдог.' }));
