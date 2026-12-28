@@ -702,10 +702,10 @@ window.KOTOBA_EXAMS = {"v":"e61d8d00","T":{"N5":[{"min":20,"p":["わたしは　
     function home() {
       stop(); run = null; page = null; root.textContent = '';
       root.append(el('h2', { class: 'xh', text: 'Шалгалт' }), el('p', { class: 'hint xl', text: 'Эхлээд түвшнээ сонгоно уу.' }));
-      LEVELS.forEach(function (lv, i) {
+      LEVELS.forEach(function (lv) {
         var all = 0, done = 0;
         ['write', 'listen'].forEach(function (m) { (m === 'write' ? D.T : D.L)[lv].forEach(function (_, n) { all++; if (best(m, lv, n) >= 0) done++; }); });
-        root.append(row(lv, 'JLPT ' + lv + ' / NAT-TEST ' + (5 - i) + 'Q', D.T[lv].length + ' бичгийн · ' + D.L[lv].length + ' сонсголын шалгалт',
+        root.append(row(lv, lv, D.T[lv].length + ' бичгийн · ' + D.L[lv].length + ' сонсголын шалгалт',
           el('span', { class: 'xbest' + (done ? '' : ' go'), text: done ? done + ' / ' + all + ' өгсөн' : 'Сонгох' }), function () { level(lv); }));
       });
       var ul = el('ul');

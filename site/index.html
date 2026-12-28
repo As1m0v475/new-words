@@ -1176,7 +1176,7 @@ function startApp(ROWS) {
     if (examLoading) return;
     examLoading = true;
     var root = $('#examRoot'), s = document.createElement('script');
-    s.src = 'exams.js?v=c7917000';
+    s.src = 'exams.js?v=c1a56ecd';
     s.onload = function () {
       examLoading = false;
       exam = window.kotobaExam({ el: el, store: store, save: save, shuffle: shuffle, root: root, quiet: function () { stopAudio(); if (canSpeak) { try { speechSynthesis.cancel(); } catch (e) {} } } });
