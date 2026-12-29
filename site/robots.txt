@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kotobamn.com/sitemap.xml
+Sitemap: https://as1m0v475.github.io/new-words/sitemap.xml

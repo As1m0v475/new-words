@@ -11,7 +11,7 @@
 
 Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 
-## Домэйн холбох (kotobamn.com)
+## Домэйн холбох (заавал биш, kotobamn.com-ыг худалдаж авсан үед л)
 
 1. Settings → Pages → Custom domain: `kotobamn.com` → Save.
 2. Домэйноо худалдаж авсан газрын DNS тохиргоонд дараах бичлэгүүдийг нэмнэ:
